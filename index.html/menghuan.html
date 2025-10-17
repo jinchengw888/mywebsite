@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>梦幻RPG · 网页版原型（回合制）</title>
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#0f172a; --text:#e5e7eb; --muted:#94a3b8; --brand:#22d3ee; --danger:#ef4444; --ok:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;}
+  body{margin:0; background:linear-gradient(180deg, var(--bg), #111827); color:var(--text); font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial}
+  .wrap{width:min(1024px, 96vw); margin:12px auto; display:grid; grid-template-columns: 1fr 300px; gap:12px}
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr} }
+  .panel{background:color-mix(in oklab, var(--panel) 92%, transparent); border:1px solid color-mix(in oklab, var(--text) 14%, transparent); border-radius:14px; padding:10px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  canvas{width:100%; height:auto; border-radius:10px; background:#0a0f1a}
+  h1{font-size:clamp(1.2rem, 1vw + 1rem, 1.6rem); margin:.2rem 0 .6rem}
+  .hud{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px}
+  .badge{display:inline-block; padding:4px 8px; border-radius:999px; background:#1f2937; color:#cbd5e1; font-weight:700; font-size:.85rem}
+  .hpbar,.mpbar{height:10px; background:#1f2937; border-radius:999px; overflow:hidden}
+  .hpbar>i,.mpbar>i{display:block; height:100%}
+  .hpbar>i{background:linear-gradient(90deg, #ef4444, #f97316)}
+  .mpbar>i{background:linear-gradient(90deg, #60a5fa, #22d3ee)}
+  .row{display:flex; gap:10px; align-items:center}
+  .col{display:grid; gap:6px}
+  .kv{display:flex; justify-content:space-between; gap:10px; font-size:.95rem; color:#cbd5e1}
+  button{cursor:pointer; background:var(--brand); color:#031923; border:none; padding:10px 12px; border-radius:10px; font-weight:800; box-shadow:0 8px 18px rgba(34,211,238,.35)}
+  button.secondary{background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 18%, transparent); box-shadow:none}
+  button:disabled{opacity:.5; cursor:not-allowed}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  .scroll{max-height:320px; overflow:auto; padding-right:4px}
+  /* 覆盖层 */
+  .overlay{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.45); z-index:50}
+  .overlay.show{display:grid}
+  .dlg{width:min(740px, 92vw); background:color-mix(in oklab, var(--panel) 96%, transparent); border:1px solid color-mix(in oklab, var(--text) 14%, transparent); border-radius:14px; padding:14px}
+  .dlg h3{margin:.2rem 0 .6rem}
+  .choices{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+  /* 战斗UI */
+  .battle{position:fixed; inset:auto 12px 12px 12px; display:none; z-index:40}
+  .battle.show{display:block}
+  .card{background:color-mix(in oklab, var(--panel) 96%, transparent); border:1px solid color-mix(in oklab, var(--text) 14%, transparent); border-radius:12px; padding:10px; box-shadow:0 10px 24px rgba(2,6,23,.4)}
+  .actions{display:flex; gap:10px; flex-wrap:wrap}
+  .log{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.95rem; color:#cbd5e1}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel">
+      <div class="hud">
+        <span class="badge">键位：WASD/方向键移动 · 空格/回车交互 · K 打开背包</span>
+        <button class="secondary" id="saveBtn" title="保存进度">保存</button>
+        <button class="secondary" id="loadBtn" title="读取进度">读取</button>
+        <button class="secondary" id="resetBtn" title="清除存档">清档</button>
+      </div>
+      <canvas id="game" width="768" height="512" aria-label="游戏画布"></canvas>
+      <div class="battle" id="battleUI">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <div class="col" style="min-width:200px">
+              <strong id="pName">玩家</strong>
+              <div class="hpbar"><i id="pHpBar" style="width:100%"></i></div>
+              <div class="mpbar"><i id="pMpBar" style="width:100%"></i></div>
+            </div>
+            <div class="col" style="min-width:200px; text-align:right">
+              <strong id="eName">敌人</strong>
+              <div class="hpbar"><i id="eHpBar" style="width:100%"></i></div>
+              <div class="mpbar"><i id="eMpBar" style="width:100%"></i></div>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:8px">
+            <button id="actAttack">普通攻击</button>
+            <button id="actSkill">灵火术 (-8MP)</button>
+            <button id="actDef">防御</button>
+            <button id="actItem">药品</button>
+            <button class="secondary" id="actRun">逃跑</button>
+          </div>
+          <div class="log" id="battleLog" style="margin-top:8px; min-height:40px">遭遇战开始！</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h1>梦幻RPG · 原型</h1>
+      <div class="kv"><span>等级</span><b id="uiLv">1</b></div>
+      <div class="kv"><span>经验</span><b id="uiExp">0 / 20</b></div>
+      <div class="kv"><span>银两</span><b id="uiGold">0</b></div>
+      <div class="kv"><span>坐标</span><b id="uiPos">(0,0)</b></div>
+      <hr style="border-color:#263244; margin:10px 0">
+      <div class="col">
+        <div class="kv"><span>背包 (K)</span><b id="uiBagCnt">0</b></div>
+        <div class="scroll" id="bagList"></div>
+      </div>
+      <hr style="border-color:#263244; margin:10px 0">
+      <div class="col">
+        <div class="kv"><span>任务</span><b id="uiQuest">—</b></div>
+        <div class="scroll" id="questList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 对话层 -->
+  <div class="overlay" id="dialog">
+    <div class="dlg">
+      <h3 id="dlgTitle">NPC</h3>
+      <div id="dlgText">……</div>
+      <div class="choices">
+        <button id="dlgOk">好的</button>
+        <button class="secondary" id="dlgCancel">暂不</button>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+/* =====================================
+   梦幻RPG 网页原型 by ChatGPT
+   - 地图：瓦片网格 + 障碍
+   - 状态：地图探索 / 战斗
+   - 互动：NPC 对话、怪物触发战斗
+   - 战斗：半自动回合制（我方→敌方）
+   - 存档：localStorage
+   ===================================== */
+
+// ---- 常量 & 工具 ----
+const TILE = 32;                 // 瓦片尺寸
+const MAP_W = 48, MAP_H = 24;    // 地图尺寸（格）
+const VIEW_W = 24, VIEW_H = 16;  // 视窗可见格（对应画布 768x512）
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const rnd = (a,b)=> Math.floor(Math.random()*(b-a+1))+a;
+
+// ---- 画布 & 相机 ----
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let camera = {x:0, y:0};
+
+// ---- 地图生成（简单程序化） ----
+// 0=草地,1=树,2=水,3=石,4=城墙,5=NPC,6=怪圈
+const map = new Array(MAP_H).fill(0).map(()=> new Array(MAP_W).fill(0));
+for(let y=0;y<MAP_H;y++){
+  for(let x=0;x<MAP_W;x++){
+    let v = 0; // 草地
+    if (x===0||y===0||x===MAP_W-1||y===MAP_H-1) v = 4;           // 城墙边界
+    if (Math.random()<.06) v = 1;                                  // 树
+    if (Math.random()<.04) v = 2;                                  // 水
+    if (Math.random()<.03) v = 3;                                  // 石
+    map[y][x]=v;
+  }
+}
+// 放置一个村长NPC与刷怪点
+map[12][10]=5; // 村长
+map[8][20]=6;  // 怪物圈
+map[16][30]=6; // 怪物圈
+
+const solid = new Set([1,2,3,4]); // 碰撞格
+
+// ---- 玩家 & 敌人 & 数据 ----
+const player = {
+  name:'少侠', x: 6, y: 12,
+  hp: 60, maxHp:60, mp: 20, maxMp:20,
+  atk: 10, mag: 16, def: 6, lv:1, exp:0, nextExp:20,
+  gold:0, bag:[], quests:[]
+};
+
+const bestiary = {
+  slime: ()=>({ name:'史莱姆', hp: 38, maxHp:38, mp:0, maxMp:0, atk:8, def:3, exp:8, gold:rnd(3,9) }),
+  boar:  ()=>({ name:'野猪', hp: 55, maxHp:55, mp:0, maxMp:0, atk:12, def:4, exp:12, gold:rnd(6,14) })
+};
+
+let state = 'map'; // 'map' | 'battle'
+let enemy = null;  // 当前敌人
+
+// ---- 输入 ----
+const keys = new Set();
+addEventListener('keydown', e=>{ keys.add(e.key.toLowerCase()); if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault(); });
+addEventListener('keyup',   e=>{ keys.delete(e.key.toLowerCase()); });
+
+// ---- 存档 ----
+const save = ()=>{
+  localStorage.setItem('mhyx_demo_save', JSON.stringify({player, map}));
+};
+const load = ()=>{
+  const s = localStorage.getItem('mhyx_demo_save');
+  if(!s) return false; const obj=JSON.parse(s);
+  Object.assign(player, obj.player);
+  // 地图不完全还原以简化（可按需启用）：// for(let y=0;y<MAP_H;y++){ for(let x=0;x<MAP_W;x++){ map[y][x]=obj.map[y][x]; }}
+  return true;
+};
+
+// ---- UI 辅助 ----
+const $ = sel => document.querySelector(sel);
+function refreshSide(){
+  $('#uiLv').textContent = player.lv;
+  $('#uiExp').textContent = `${player.exp} / ${player.nextExp}`;
+  $('#uiGold').textContent = player.gold;
+  $('#uiPos').textContent = `(${player.x},${player.y})`;
+  // bag
+  const bag = $('#bagList'); bag.innerHTML='';
+  player.bag.forEach((it,idx)=>{
+    const div = document.createElement('div');
+    div.className='card'; div.style.padding='8px';
+    div.innerHTML = `<div class="kv"><span>${it.name}</span><b>x${it.qty}</b></div>`;
+    const btn = document.createElement('button'); btn.textContent='使用'; btn.style.marginTop='6px';
+    btn.onclick=()=>{
+      if(it.type==='hp'){ player.hp = clamp(player.hp+it.value, 0, player.maxHp); log(`你使用了${it.name}，恢复${it.value}点气血`); }
+      if(it.type==='mp'){ player.mp = clamp(player.mp+it.value, 0, player.maxMp); log(`你使用了${it.name}，恢复${it.value}点法力`); }
+      if(--it.qty<=0) player.bag.splice(idx,1); refreshSide(); refreshBattleBars();
+    };
+    div.appendChild(btn); bag.appendChild(div);
+  });
+  $('#uiBagCnt').textContent = player.bag.reduce((s,i)=>s+i.qty,0);
+  // quests
+  const q = $('#questList'); q.innerHTML='';
+  if(player.quests.length===0){ q.innerHTML='<div class="muted">暂无任务</div>'; }
+  player.quests.forEach(qq=>{
+    const div = document.createElement('div'); div.className='card'; div.style.padding='8px';
+    div.innerHTML = `<div style="font-weight:700">${qq.title}</div><div class="muted" style="font-size:.9rem">${qq.desc}</div>`;
+    q.appendChild(div);
+  });
+  $('#uiQuest').textContent = player.quests[0]?.title || '—';
+}
+
+// ---- 对话 ----
+function showDialog(title,text,onOk){
+  $('#dlgTitle').textContent=title; $('#dlgText').textContent=text; $('#dialog').classList.add('show');
+  const ok = $('#dlgOk'), cancel = $('#dlgCancel');
+  const close=()=>{ $('#dialog').classList.remove('show'); ok.onclick=cancel.onclick=null; };
+  ok.onclick=()=>{ close(); onOk&&onOk(); };
+  cancel.onclick=()=>{ close(); };
+}
+
+// ---- 战斗 ----
+function startBattle(kind='slime'){
+  state='battle';
+  enemy = bestiary[kind]();
+  $('#battleUI').classList.add('show');
+  $('#pName').textContent = player.name; $('#eName').textContent = enemy.name;
+  $('#battleLog').textContent = '遭遇战开始！';
+  refreshBattleBars();
+}
+function endBattle(win){
+  $('#battleUI').classList.remove('show'); state='map'; enemy=null;
+  if(win){
+    const {exp,gold} = arguments[2]||{exp:0,gold:0};
+    player.exp += exp; player.gold += gold;
+    // 升级判断
+    if(player.exp >= player.nextExp){
+      player.exp -= player.nextExp; player.lv++; player.nextExp = Math.round(player.nextExp*1.35);
+      player.maxHp += 12; player.maxMp += 6; player.atk += 2; player.mag += 2; player.def += 1; player.hp = player.maxHp; player.mp = player.maxMp;
+      showDialog('升级！', `你升到 ${player.lv} 级，属性提升并回满气血法力。`);
+    }
+  }
+  refreshSide();
+}
+function refreshBattleBars(){
+  const pHP = Math.round(player.hp/player.maxHp*100); $('#pHpBar').style.width=pHP+'%';
+  const pMP = Math.round(player.mp/player.maxMp*100); $('#pMpBar').style.width=pMP+'%';
+  if(enemy){
+    const eHP = Math.round(enemy.hp/enemy.maxHp*100); $('#eHpBar').style.width=eHP+'%';
+    const eMP = enemy.maxMp? Math.round(enemy.mp/enemy.maxMp*100): 0; $('#eMpBar').style.width=(eMP||0)+'%';
+  }
+}
+const log = (t)=>{ const el=$('#battleLog'); el.textContent = t; };
+
+async function playerTurn(action){
+  if(!enemy) return;
+  if(action==='atk'){
+    const dmg = Math.max(1, player.atk - Math.floor(enemy.def*0.6) + rnd(-2,2));
+    enemy.hp = clamp(enemy.hp - dmg, 0, enemy.maxHp);
+    log(`你对【${enemy.name}】造成了 ${dmg} 点伤害`);
+  }else if(action==='skill'){
+    if(player.mp < 8){ log('法力不足！'); return; }
+    player.mp -= 8;
+    const dmg = Math.max(4, player.mag + rnd(4,8) - Math.floor(enemy.def*0.3));
+    enemy.hp = clamp(enemy.hp - dmg, 0, enemy.maxHp);
+    log(`你施放【灵火术】对【${enemy.name}】造成 ${dmg} 伤害`);
+  }else if(action==='def'){
+    player._defUp = 50; log('你进入防御姿态，临时提升防御');
+  }else if(action==='item'){
+    const pot = player.bag.find(b=>b.type==='hp');
+    if(pot){ pot.qty--; player.hp = clamp(player.hp + 25, 0, player.maxHp); log('你使用【小还丹】恢复 25 气血'); if(pot.qty<=0) player.bag.splice(player.bag.indexOf(pot),1); refreshSide(); }
+    else { log('背包里没有可用药品'); return; }
+  }else if(action==='run'){
+    if(Math.random()<.5){ log('你成功脱离战斗'); await wait(500); endBattle(false); return; }
+    else { log('逃跑失败！'); }
+  }
+  refreshBattleBars();
+  if(enemy.hp<=0){
+    const reward={exp:enemy.exp, gold:enemy.gold};
+    log(`战斗胜利！获得 经验 ${reward.exp} · 银两 ${reward.gold}`);
+    await wait(600); endBattle(true, reward); return;
+  }
+  await wait(420); enemyTurn();
+}
+async function enemyTurn(){
+  if(!enemy) return;
+  const crit = Math.random()<.12; const base = Math.max(1, enemy.atk - Math.floor((player.def + (player._defUp||0))/2) + rnd(-2,2));
+  const dmg = crit? Math.round(base*1.6) : base;
+  if(player._defUp){ player._defUp = 0; }
+  player.hp = clamp(player.hp - dmg, 0, player.maxHp);
+  log(`【${enemy.name}】对你造成 ${dmg} 伤害${crit?'（暴击）':''}`);
+  refreshBattleBars();
+  if(player.hp<=0){ log('你被击败了…'); await wait(600); player.hp=player.maxHp; player.mp=player.maxMp; endBattle(false); }
+}
+const wait = (ms)=> new Promise(r=>setTimeout(r,ms));
+
+// 绑定战斗按钮
+$('#actAttack').onclick = ()=>playerTurn('atk');
+$('#actSkill').onclick  = ()=>playerTurn('skill');
+$('#actDef').onclick    = ()=>playerTurn('def');
+$('#actItem').onclick   = ()=>playerTurn('item');
+$('#actRun').onclick    = ()=>playerTurn('run');
+
+// ---- 交互：NPC 与刷怪圈 ----
+function tryInteract(){
+  const t = tileAt(player.x, player.y);
+  if(t===5){
+    showDialog('村长', '少侠初来乍到，先到东边的刷怪圈历练一番吧！击败 1 只怪物回来找我，有赏。', ()=>{
+      if(!player.quests.find(q=>q.id==='q1')){
+        player.quests.push({id:'q1', title:'新手试炼', desc:'在刷怪圈击败任意怪物 1 次'}); refreshSide();
+      } else {
+        // 交付
+        const done = player._q1_done;
+        if(done){
+          player._q1_done=false;
+          const rewardGold = 30; const rewardItem = {name:'小还丹', type:'hp', value:25, qty:2};
+          player.gold += rewardGold; player.bag.push(rewardItem);
+          player.quests = player.quests.filter(q=>q.id!=='q1');
+          showDialog('村长', `干得漂亮！这点银两 (${rewardGold}) 与药品送你，继续修行去吧。`);
+          refreshSide();
+        } else {
+          showDialog('村长', '你还未完成试炼，前往东边刷怪圈挑战吧。');
+        }
+      }
+    });
+  } else if(t===6){
+    // 触发战斗
+    startBattle(Math.random()<.5?'slime':'boar');
+  }
+}
+
+function tileAt(x,y){ return map[y]?.[x] ?? 4; }
+
+// ---- 移动与相机 ----
+let stepCooldown = 0;
+function update(dt){
+  if(state==='map'){
+    stepCooldown -= dt;
+    if(stepCooldown<=0){
+      let nx=player.x, ny=player.y;
+      if(keys.has('w')||keys.has('arrowup')) ny--;
+      if(keys.has('s')||keys.has('arrowdown')) ny++;
+      if(keys.has('a')||keys.has('arrowleft')) nx--;
+      if(keys.has('d')||keys.has('arrowright')) nx++;
+      if(nx!==player.x||ny!==player.y){
+        if(!solid.has(tileAt(nx,ny))){ player.x=nx; player.y=ny; stepCooldown = 90; // 每步冷却 90ms
+          // 走到刷怪圈自动有小概率遭遇
+          if(tileAt(nx,ny)===6 && Math.random()<.12){ startBattle(Math.random()<.5?'slime':'boar'); }
+        }
+      }
+      if(keys.has(' ')||keys.has('enter')){ keys.delete(' '); keys.delete('enter'); tryInteract(); }
+      if(keys.has('k')){ keys.delete('k'); // 给一点药
+        const item={name:'小还丹', type:'hp', value:25, qty:1}; player.bag.push(item); refreshSide(); }
+    }
+    // 相机跟随
+    camera.x = clamp(player.x - Math.floor(VIEW_W/2), 0, MAP_W - VIEW_W);
+    camera.y = clamp(player.y - Math.floor(VIEW_H/2), 0, MAP_H - VIEW_H);
+  }
+}
+
+// ---- 渲染 ----
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // 背景格
+  for(let y=0;y<VIEW_H;y++){
+    for(let x=0;x<VIEW_W;x++){
+      const mx = x + camera.x, my = y + camera.y;
+      const t = tileAt(mx,my);
+      // 基底
+      ctx.fillStyle = '#0b2a2a'; // 草
+      ctx.fillRect(x*TILE, y*TILE, TILE, TILE);
+      // 装饰
+      if(t===1){ ctx.fillStyle='#14532d'; ctx.fillRect(x*TILE+4, y*TILE+4, TILE-8, TILE-8); } // 树
+      if(t===2){ ctx.fillStyle='#0ea5e9'; ctx.fillRect(x*TILE, y*TILE, TILE, TILE); }        // 水
+      if(t===3){ ctx.fillStyle='#475569'; ctx.fillRect(x*TILE+6, y*TILE+6, TILE-12, TILE-12);} // 石
+      if(t===4){ ctx.fillStyle='#111827'; ctx.fillRect(x*TILE, y*TILE, TILE, TILE); }        // 墙
+      if(t===5){ ctx.fillStyle='#eab308'; ctx.fillRect(x*TILE+8, y*TILE+8, TILE-16, TILE-16); } // NPC
+      if(t===6){ ctx.fillStyle='#7c3aed'; ctx.globalAlpha=.2; ctx.beginPath(); ctx.arc(x*TILE+16, y*TILE+16, 14, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
+    }
+  }
+  // 玩家
+  const px = (player.x - camera.x)*TILE, py=(player.y - camera.y)*TILE;
+  ctx.fillStyle = '#22d3ee'; ctx.fillRect(px+6, py+6, TILE-12, TILE-12);
+  // 名称
+  ctx.fillStyle = '#cbd5e1'; ctx.font='12px ui-sans-serif'; ctx.fillText(player.name, px-4, py-4);
+}
+
+// ---- 主循环 ----
+let last=performance.now();
+function loop(now){ const dt = now-last; last=now; update(dt); draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+// ---- 初始化 & 事件 ----
+refreshSide();
+$('#saveBtn').onclick = ()=>{ save(); alert('已保存'); };
+$('#loadBtn').onclick = ()=>{ if(load()) { alert('读取成功'); refreshSide(); } else alert('没有存档'); };
+$('#resetBtn').onclick = ()=>{ localStorage.removeItem('mhyx_demo_save'); alert('已清除存档'); };
+
+// 初始背包一瓶药
+if(player.bag.length===0) player.bag.push({name:'小还丹', type:'hp', value:25, qty:2});
+
+// 新手引导
+setTimeout(()=>{
+  showDialog('引导', '欢迎来到「梦幻RPG · 原型」！\n使用 WASD/方向键移动，空格/回车交互。前往 (10,12) 找村长接任务，再到东边紫色圈刷怪。');
+}, 400);
+
+</script>
+</body>
+</html>

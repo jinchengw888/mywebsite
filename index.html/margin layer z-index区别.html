@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Layer vs Margin vs Z-index</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f5f5f5;
+  padding: 40px;
+}
+
+/* 容器：用于布局展示 */
+.container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* 标题样式 */
+h2 {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* 公共盒子样式 */
+.box {
+  width: 120px;
+  height: 120px;
+  text-align: center;
+  line-height: 120px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 8px;
+}
+
+/* margin 示例 */
+.margin-demo {
+  background-color: #64b5f6;
+  margin: 30px; /* 控制上下左右的外间距 */
+}
+
+/* layer + z-index 示例 */
+.layer-container {
+  position: relative;
+  width: 260px;
+  height: 200px;
+  background: #e0e0e0;
+  border: 2px dashed #bbb;
+  margin-top: 30px;
+}
+
+.layer1 {
+  background-color: #81c784;
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 1; /* 层级较低 */
+}
+
+.layer2 {
+  background-color: #ef5350;
+  position: absolute;
+  top: 70px;
+  left: 70px;
+  z-index: 3; /* 层级更高，覆盖 layer1 */
+}
+
+.layer3 {
+  background-color: #ffb74d;
+  position: absolute;
+  top: 100px;
+  left: 100px;
+  z-index: 2; /* 层级居中 */
+}
+</style>
+</head>
+<body>
+
+<h2>🧱 Layer（层） vs Margin（间距） + z-index（层级）</h2>
+
+<div class="container">
+
+  <!-- margin 示例 -->
+  <div>
+    <h3>margin 示例</h3>
+    <div class="box margin-demo">Box 1</div>
+    <div class="box margin-demo">Box 2</div>
+    <div class="box margin-demo">Box 3</div>
+    <p>💡 使用 <b>margin</b> 控制间距：盒子之间有空隙，但没有重叠。</p>
+  </div>
+
+  <!-- z-index + layer 示例 -->
+  <div>
+    <h3>layer + z-index 示例</h3>
+    <div class="layer-container">
+      <div class="box layer1">z=1</div>
+      <div class="box layer2">z=3</div>
+      <div class="box layer3">z=2</div>
+    </div>
+    <p>💡 使用 <b>position + z-index</b> 控制层级：红色在最上，黄色在中间，绿色在最下。</p>
+  </div>
+
+</div>
+
+</body>
+</html>

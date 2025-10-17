@@ -1,0 +1,165 @@
+{
+  "items": [
+    {
+      "itemId": "health_potion_small",
+      "name": "小型生命药水",
+      "type": "consumable",
+      "rarity": "common",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "heal_hp",
+        "value": 100
+      },
+      "sellPrice": 10,
+      "buyPrice": 20,
+      "description": "恢复100点气血",
+      "icon": "🧪"
+    },
+    {
+      "itemId": "health_potion_medium",
+      "name": "中型生命药水",
+      "type": "consumable",
+      "rarity": "excellent",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "heal_hp",
+        "value": 300
+      },
+      "sellPrice": 30,
+      "buyPrice": 60,
+      "description": "恢复300点气血",
+      "icon": "🧪"
+    },
+    {
+      "itemId": "mana_potion_small",
+      "name": "小型法力药水",
+      "type": "consumable",
+      "rarity": "common",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "heal_mp",
+        "value": 50
+      },
+      "sellPrice": 8,
+      "buyPrice": 15,
+      "description": "恢复50点法力",
+      "icon": "💙"
+    },
+    {
+      "itemId": "mana_potion_medium",
+      "name": "中型法力药水",
+      "type": "consumable",
+      "rarity": "excellent",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "heal_mp",
+        "value": 150
+      },
+      "sellPrice": 25,
+      "buyPrice": 50,
+      "description": "恢复150点法力",
+      "icon": "💙"
+    },
+    {
+      "itemId": "exp_pill",
+      "name": "经验丹",
+      "type": "consumable",
+      "rarity": "rare",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "gain_exp",
+        "value": 500
+      },
+      "sellPrice": 50,
+      "buyPrice": 100,
+      "gemPrice": 10,
+      "description": "获得500点经验",
+      "icon": "💊"
+    },
+    {
+      "itemId": "stamina_pill",
+      "name": "体力丹",
+      "type": "consumable",
+      "rarity": "rare",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "restore_stamina",
+        "value": 60
+      },
+      "sellPrice": 0,
+      "buyPrice": 0,
+      "gemPrice": 50,
+      "description": "恢复60点体力",
+      "icon": "⚡"
+    },
+    {
+      "itemId": "refine_stone",
+      "name": "精炼石",
+      "type": "material",
+      "rarity": "excellent",
+      "stackable": true,
+      "maxStack": 999,
+      "sellPrice": 20,
+      "buyPrice": 40,
+      "description": "用于装备强化",
+      "icon": "💎"
+    },
+    {
+      "itemId": "gem_ruby",
+      "name": "红宝石",
+      "type": "gem",
+      "rarity": "rare",
+      "stackable": true,
+      "maxStack": 99,
+      "effects": {
+        "type": "stat_bonus",
+        "bonus": 10
+      },
+      "sellPrice": 100,
+      "buyPrice": 200,
+      "description": "攻击+10",
+      "icon": "🔴"
+    }
+  ],
+  "equipment": [
+    {
+      "itemId": "sword_basic",
+      "name": "新手剑",
+      "type": "weapon",
+      "rarity": "common",
+      "slot": "weapon",
+      "levelReq": 1,
+      "stats": {
+        "atk": 10,
+        "matk": 5
+      },
+      "sellPrice": 50,
+      "buyPrice": 100,
+      "description": "基础的剑",
+      "icon": "⚔️"
+    },
+    {
+      "itemId": "armor_basic",
+      "name": "新手铠甲",
+      "type": "armor",
+      "rarity": "common",
+      "slot": "armor",
+      "levelReq": 1,
+      "stats": {
+        "def": 15,
+        "mdef": 10,
+        "hp": 50
+      },
+      "sellPrice": 50,
+      "buyPrice": 100,
+      "description": "基础的铠甲",
+      "icon": "🛡️"
+    }
+  ]
+}

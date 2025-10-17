@@ -1,0 +1,97 @@
+{
+  "quests": [
+    {
+      "id": "daily_demon_hunt",
+      "name": "日常·捉鬼任务",
+      "type": "daily",
+      "description": "完成捉鬼副本，消灭妖魔",
+      "maxDailyCount": 10,
+      "requirements": {
+        "minLevel": 1
+      },
+      "objectives": [
+        {
+          "id": "complete_instance",
+          "type": "instance_complete",
+          "target": "demon_cave_1",
+          "required": 1,
+          "description": "完成捉鬼副本"
+        }
+      ],
+      "rewards": {
+        "exp": 100,
+        "coins": 50,
+        "items": [
+          {
+            "itemId": "health_potion",
+            "quantity": 2,
+            "chance": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily_pet_training",
+      "name": "日常·宠物训练",
+      "type": "daily",
+      "description": "携带宠物完成战斗",
+      "maxDailyCount": 5,
+      "requirements": {
+        "minLevel": 5,
+        "hasPet": true
+      },
+      "objectives": [
+        {
+          "id": "battle_with_pet",
+          "type": "battle_complete",
+          "required": 3,
+          "description": "携带宠物完成3场战斗"
+        }
+      ],
+      "rewards": {
+        "exp": 150,
+        "coins": 80,
+        "items": [
+          {
+            "itemId": "pet_food",
+            "quantity": 5,
+            "chance": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "main_first_pet",
+      "name": "主线·第一只宠物",
+      "type": "main",
+      "description": "捕捉你的第一只宠物",
+      "requirements": {
+        "minLevel": 3
+      },
+      "objectives": [
+        {
+          "id": "catch_pet",
+          "type": "pet_catch",
+          "required": 1,
+          "description": "捕捉1只宠物"
+        }
+      ],
+      "rewards": {
+        "exp": 500,
+        "coins": 200,
+        "items": [
+          {
+            "itemId": "capture_ball",
+            "quantity": 10,
+            "chance": 100
+          },
+          {
+            "itemId": "pet_food",
+            "quantity": 20,
+            "chance": 100
+          }
+        ]
+      }
+    }
+  ]
+}

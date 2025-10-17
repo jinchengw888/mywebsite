@@ -1,0 +1,451 @@
+# Create a complete HTML+JS practice file demonstrating JavaScript functions with visible outputs.
+
+html_content = r"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript 函数（function）练习与输出示例</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121931;
+      --text: #e7ecff;
+      --muted: #a9b4d6;
+      --accent: #7aa2ff;
+      --green: #7df3a0;
+      --yellow: #ffe08a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #0a0f25, #0b0f1a);
+      color: var(--text);
+    }
+    header {
+      padding: 28px 20px 10px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 18px auto 60px;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: radial-gradient(1200px 400px at -10% -30%, #223163 0%, rgba(34,49,99,0.0) 30%), 
+                  linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .card .desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #1f2b52;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover { border-color: var(--accent); }
+    .out {
+      background: #0b1229;
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 70px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #dfe7ff;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 24px;
+    }
+    .hint {
+      color: var(--yellow);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .badge {
+      display:inline-block;
+      padding: 2px 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(125, 243, 160, 0.08);
+      margin-left: 8px;
+    }
+    footer {
+      text-align:center;
+      color: var(--muted);
+      font-size:12px;
+      padding: 24px 0 40px;
+    }
+    code.inline {
+      background: rgba(255,255,255,0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JavaScript 函数（function）练习与输出示例 <span class="badge">可视化输出</span></h1>
+    <p>点击各卡片的“运行示例”按钮，查看下方的<strong>实际输出</strong>（同时也会打印到浏览器控制台）。</p>
+    <div class="toolbar">
+      <button onclick="runAll()">▶ 运行全部示例</button>
+      <button onclick="clearAll()">🧹 清空全部输出</button>
+    </div>
+    <p class="hint">提示：如果你在 VS Code / Windsurf 用 Live Server 打开本页，点击按钮即可看到每段示例的输出。</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+
+      <!-- 1 基本函数 -->
+      <section class="card" id="card-basic">
+        <h2>1) 最基本的函数（函数声明）</h2>
+        <p class="desc">造一台叫 <code class="inline">greet</code> 的机器，按下按钮就说话。</p>
+        <div class="btns">
+          <button onclick="example_basic()">运行示例</button>
+          <button onclick="clearOut('out-basic')">清空输出</button>
+        </div>
+        <div class="out" id="out-basic"></div>
+      </section>
+
+      <!-- 2 参数 -->
+      <section class="card" id="card-param">
+        <h2>2) 函数参数（给机器喂原料）</h2>
+        <p class="desc">同一个机器，换不同原料（名字），输出就不同。</p>
+        <div class="btns">
+          <button onclick='example_param()'>运行示例</button>
+          <button onclick="clearOut('out-param')">清空输出</button>
+        </div>
+        <div class="out" id="out-param"></div>
+      </section>
+
+      <!-- 3 返回值 -->
+      <section class="card" id="card-return">
+        <h2>3) 返回值（机器给你产物）</h2>
+        <p class="desc">用 <code class="inline">return</code> 把结果带出来，再拿去使用。</p>
+        <div class="btns">
+          <button onclick='example_return()'>运行示例</button>
+          <button onclick="clearOut('out-return')">清空输出</button>
+        </div>
+        <div class="out" id="out-return"></div>
+      </section>
+
+      <!-- 4 默认参数 -->
+      <section class="card" id="card-default">
+        <h2>4) 默认参数（机器有备份原料）</h2>
+        <p class="desc">忘了给原料时，用默认值顶上。</p>
+        <div class="btns">
+          <button onclick='example_defaultParam()'>运行示例</button>
+          <button onclick="clearOut('out-default')">清空输出</button>
+        </div>
+        <div class="out" id="out-default"></div>
+      </section>
+
+      <!-- 5 IIFE -->
+      <section class="card" id="card-iife">
+        <h2>5) 匿名函数 & IIFE（立刻启动的机器）</h2>
+        <p class="desc">函数没名字，用完就走；IIFE 一出生就自己运行。</p>
+        <div class="btns">
+          <button onclick='example_iife()'>运行示例</button>
+          <button onclick="clearOut('out-iife')">清空输出</button>
+        </div>
+        <div class="out" id="out-iife"></div>
+      </section>
+
+      <!-- 6 回调 -->
+      <section class="card" id="card-callback">
+        <h2>6) 回调函数（把工具交给别人，做完再叫我）</h2>
+        <p class="desc">把一个函数当作“工具”交给另一个函数使用。</p>
+        <div class="btns">
+          <button onclick='example_callback()'>运行示例</button>
+          <button onclick="clearOut('out-callback')">清空输出</button>
+        </div>
+        <div class="out" id="out-callback"></div>
+      </section>
+
+      <!-- 7 异步 -->
+      <section class="card" id="card-async">
+        <h2>7) 异步函数 async/await（等一下再继续）</h2>
+        <p class="desc">遇到要等待的事（比如联网/计时），暂停一下，完成后再继续。</p>
+        <div class="btns">
+          <button onclick='example_async()'>运行示例</button>
+          <button onclick="clearOut('out-async')">清空输出</button>
+        </div>
+        <div class="out" id="out-async"></div>
+      </section>
+
+      <!-- 8 闭包 -->
+      <section class="card" id="card-closure">
+        <h2>8) 闭包（会记住过去的机器）</h2>
+        <p class="desc">内部函数“记住”了外部函数的变量，形成私有记忆。</p>
+        <div class="btns">
+          <button onclick='example_closure()'>运行示例</button>
+          <button onclick="clearOut('out-closure')">清空输出</button>
+        </div>
+        <div class="out" id="out-closure"></div>
+      </section>
+
+      <!-- 9 箭头函数 -->
+      <section class="card" id="card-arrow">
+        <h2>9) 箭头函数（更短的写法）</h2>
+        <p class="desc">用 <code class="inline">=></code> 来定义简短函数，常见于回调与数组方法。</p>
+        <div class="btns">
+          <button onclick='example_arrow()'>运行示例</button>
+          <button onclick="clearOut('out-arrow')">清空输出</button>
+        </div>
+        <div class="out" id="out-arrow"></div>
+      </section>
+
+      <!-- 10 综合例子 -->
+      <section class="card" id="card-mix">
+        <h2>10) 综合练习（做菜 + 上菜）</h2>
+        <p class="desc">先“做菜”再“上菜”，返回的函数就是“上菜按钮”。</p>
+        <div class="btns">
+          <button onclick='example_mix()'>运行示例</button>
+          <button onclick="clearOut('out-mix')">清空输出</button>
+        </div>
+        <div class="out" id="out-mix"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    打开浏览器控制台（F12 → Console）可同步查看日志。
+  </footer>
+
+<script>
+  // ====== 工具函数：向某个输出框打印文本，同时输出到控制台 ======
+  function logTo(id, ...msgs) {
+    const el = document.getElementById(id);
+    const line = msgs.join(" ");
+    el.textContent += (el.textContent ? "\\n" : "") + line;
+    console.log("[ " + id + " ]", ...msgs);
+  }
+  function clearOut(id) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = "";
+  }
+  function clearAll() {
+    const ids = [
+      'out-basic','out-param','out-return','out-default','out-iife',
+      'out-callback','out-async','out-closure','out-arrow','out-mix'
+    ];
+    ids.forEach(clearOut);
+  }
+  async function runAll() {
+    clearAll();
+    await example_basic();
+    await example_param();
+    await example_return();
+    await example_defaultParam();
+    await example_iife();
+    await example_callback();
+    await example_async();
+    await example_closure();
+    await example_arrow();
+    await example_mix();
+  }
+
+  // ====== 1) 最基本的函数 ======
+  function example_basic() {
+    clearOut('out-basic');
+    function greet() {
+      logTo('out-basic', '你好，我是机器人小智！');
+    }
+    greet();
+
+    // 输出：你好，我是机器人小智！
+  }
+
+  // ====== 2) 函数参数 ======
+  function example_param() {
+    clearOut('out-param');
+    function greet(name) {
+      logTo('out-param', '你好，' + name + '！');
+    }
+    greet('小明');
+    greet('小红');
+
+    // 输出：
+    // 你好，小明！
+    // 你好，小红！
+  }
+
+  // ====== 3) 返回值 ======
+  function example_return() {
+    clearOut('out-return');
+    function add(a, b) {
+      return a + b;
+    }
+    const result = add(3, 5);
+    logTo('out-return', result);
+
+    // 输出：8
+  }
+
+  // ====== 4) 默认参数 ======
+  function example_defaultParam() {
+    clearOut('out-default');
+    function greet(name = '陌生人') {
+      logTo('out-default', '你好，' + name + '！');
+    }
+    greet();
+    greet('小王');
+
+    // 输出：
+    // 你好，陌生人！
+    // 你好，小王！
+  }
+
+  // ====== 5) 匿名函数 + IIFE ======
+  function example_iife() {
+    clearOut('out-iife');
+    (function() {
+      logTo('out-iife', '我是一台自动执行的机器！');
+    })();
+
+    // 输出：我是一台自动执行的机器！
+  }
+
+  // ====== 6) 回调函数 ======
+  function example_callback() {
+    clearOut('out-callback');
+    function doHomework(callback) {
+      logTo('out-callback', '我在写作业...');
+      callback();
+    }
+    doHomework(function() {
+      logTo('out-callback', '我写完作业了！');
+    });
+
+    // 输出：
+    // 我在写作业...
+    // 我写完作业了！
+  }
+
+  // ====== 7) 异步函数 async/await ======
+  async function example_async() {
+    clearOut('out-async');
+    async function getData() {
+      logTo('out-async', '开始下载数据...');
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      logTo('out-async', '数据下载完成！');
+    }
+    await getData();
+
+    // 输出：
+    // 开始下载数据...
+    // （约 1.2 秒后）
+    // 数据下载完成！
+  }
+
+  // ====== 8) 闭包 ======
+  function example_closure() {
+    clearOut('out-closure');
+    function counterMachine() {
+      let count = 0;
+      function addOne() {
+        count++;
+        logTo('out-closure', '现在的数量是：' + count);
+      }
+      return addOne;
+    }
+    const counter = counterMachine();
+    counter();
+    counter();
+    counter();
+
+    // 输出：
+    // 现在的数量是：1
+    // 现在的数量是：2
+    // 现在的数量是：3
+  }
+
+  // ====== 9) 箭头函数 ======
+  function example_arrow() {
+    clearOut('out-arrow');
+    const greet = (name) => {
+      logTo('out-arrow', 'Hi, ' + name + '!');
+    };
+    greet('小明');
+
+    // 输出：Hi, 小明!
+  }
+
+  // ====== 10) 综合练习：做菜 + 上菜 ======
+  function example_mix() {
+    clearOut('out-mix');
+    function cook(food) {
+      logTo('out-mix', '开始做菜：' + food);
+      function serve() {
+        logTo('out-mix', food + ' 已经做好啦！');
+      }
+      return serve;
+    }
+    const dinner = cook('炒饭');
+    dinner();
+
+    // 输出：
+    // 开始做菜：炒饭
+    // 炒饭 已经做好啦！
+  }
+</script>
+</body>
+</html>
+"""
+
+path = "/mnt/data/js-functions-practice.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+path

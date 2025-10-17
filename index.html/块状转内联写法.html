@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>块级元素转为内联元素</title>
+<style>
+div {
+  display: inline;          /* 💡 把块级元素 div 变成内联 */
+  background-color: lightblue;
+  border: 2px solid #333;
+  padding: 8px;
+  margin: 4px;
+}
+</style>
+</head>
+<body>
+
+<div>块1（现在是内联）</div>
+<div>块2（现在是内联）</div>
+<div>块3（现在是内联）</div>
+
+<p>👉 这些 div 本来会换行，现在同行显示，变成像文字一样的排列方式。</p>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "formations": [
+    {
+      "id": "sky",
+      "name": "天覆阵",
+      "description": "前排防御+15%，适合坦克阵容",
+      "positions": [
+        { "row": "front", "col": 0 },
+        { "row": "front", "col": 1 },
+        { "row": "front", "col": 2 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 2 }
+      ],
+      "bonuses": {
+        "front": { "def": 15, "mdef": 15 },
+        "back": { "atk": 5, "matk": 5 }
+      }
+    },
+    {
+      "id": "earth",
+      "name": "地载阵",
+      "description": "后排法术攻击+20%，适合法师阵容",
+      "positions": [
+        { "row": "front", "col": 1 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 },
+        { "row": "back", "col": 3 }
+      ],
+      "bonuses": {
+        "front": { "def": 10 },
+        "back": { "matk": 20 }
+      }
+    },
+    {
+      "id": "wind",
+      "name": "风扬阵",
+      "description": "全体速度+10%，先手优势",
+      "positions": [
+        { "row": "front", "col": 0 },
+        { "row": "front", "col": 2 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 }
+      ],
+      "bonuses": {
+        "front": { "spd": 10 },
+        "back": { "spd": 10 }
+      }
+    },
+    {
+      "id": "cloud",
+      "name": "云垂阵",
+      "description": "前排物理攻击+18%，适合物理输出",
+      "positions": [
+        { "row": "front", "col": 0 },
+        { "row": "front", "col": 1 },
+        { "row": "front", "col": 2 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 }
+      ],
+      "bonuses": {
+        "front": { "atk": 18 },
+        "back": { "def": 8 }
+      }
+    },
+    {
+      "id": "dragon",
+      "name": "龙飞阵",
+      "description": "暴击率+8%，高爆发阵容",
+      "positions": [
+        { "row": "front", "col": 1 },
+        { "row": "front", "col": 2 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 }
+      ],
+      "bonuses": {
+        "front": { "crit": 8 },
+        "back": { "crit": 8 }
+      }
+    },
+    {
+      "id": "tiger",
+      "name": "虎翼阵",
+      "description": "前排攻防均衡+10%",
+      "positions": [
+        { "row": "front", "col": 0 },
+        { "row": "front", "col": 1 },
+        { "row": "front", "col": 2 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 1 }
+      ],
+      "bonuses": {
+        "front": { "atk": 10, "def": 10 },
+        "back": { "matk": 10, "mdef": 10 }
+      }
+    },
+    {
+      "id": "bird",
+      "name": "鸟翔阵",
+      "description": "后排速度+15%，法术输出优先",
+      "positions": [
+        { "row": "front", "col": 1 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 },
+        { "row": "back", "col": 3 }
+      ],
+      "bonuses": {
+        "front": { "spd": 5 },
+        "back": { "spd": 15, "matk": 10 }
+      }
+    },
+    {
+      "id": "snake",
+      "name": "蛇蟠阵",
+      "description": "全体防御+12%，持久战阵容",
+      "positions": [
+        { "row": "front", "col": 0 },
+        { "row": "front", "col": 1 },
+        { "row": "back", "col": 0 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 }
+      ],
+      "bonuses": {
+        "front": { "def": 12, "mdef": 12 },
+        "back": { "def": 12, "mdef": 12 }
+      }
+    },
+    {
+      "id": "fish",
+      "name": "鱼鳞阵",
+      "description": "全体HP+15%，生存优先",
+      "positions": [
+        { "row": "front", "col": 0 },
+        { "row": "front", "col": 1 },
+        { "row": "front", "col": 2 },
+        { "row": "back", "col": 1 },
+        { "row": "back", "col": 2 }
+      ],
+      "bonuses": {
+        "front": { "hp": 15 },
+        "back": { "hp": 15 }
+      }
+    }
+  ]
+}

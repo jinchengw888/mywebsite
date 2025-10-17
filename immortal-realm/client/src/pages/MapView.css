@@ -1,0 +1,271 @@
+.map-view {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.map-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.minimap {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 200px;
+  height: 150px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  padding: 10px;
+  pointer-events: auto;
+}
+
+.minimap-title {
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.map-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.map-controls button {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 2px solid #ffd700;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.map-controls button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* 地图头部 */
+.map-header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px 30px;
+  border-radius: 15px;
+  border: 2px solid #FFD700;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.map-header h2 {
+  margin: 0;
+  color: #FFD700;
+  font-size: 24px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* 画布容器 */
+.map-canvas-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px 150px;
+  overflow: auto;
+}
+
+/* 操作说明 */
+.map-instructions {
+  position: absolute;
+  top: 100px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #FFD700;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.instruction-item .icon {
+  font-size: 20px;
+}
+
+/* NPC对话框 */
+.dialogue-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.dialogue-box {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  border: 3px solid #FFD700;
+  border-radius: 15px;
+  width: 600px;
+  max-width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.dialogue-header {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px 20px;
+  border-bottom: 2px solid #FFD700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px 12px 0 0;
+}
+
+.npc-name {
+  color: #FFD700;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  color: #FFD700;
+  transform: rotate(90deg);
+}
+
+.dialogue-content {
+  padding: 30px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.dialogue-content p {
+  color: white;
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dialogue-footer {
+  padding: 15px 20px;
+  border-top: 2px solid rgba(255, 215, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dialogue-footer button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 2px solid #FFD700;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dialogue-footer button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* 地图切换器 */
+.map-switcher {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #FFD700;
+  pointer-events: auto;
+  z-index: 10;
+  max-width: 300px;
+}
+
+.map-switcher h4 {
+  color: #FFD700;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+}
+
+.map-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.map-buttons button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 1px solid #FFD700;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.map-buttons button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.5);
+}

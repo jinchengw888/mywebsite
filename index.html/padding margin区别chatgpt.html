@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>margin vs padding 演示</title>
+<style>
+  body {
+    background-color: #f0f4f8;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+
+  .box {
+    background-color: #90caf9;
+    border: 3px solid #1565c0;
+    color: #0d47a1;
+    font-size: 18px;
+    width: 300px;
+  }
+
+  /* 示例一：padding 内边距 */
+  .padding-demo {
+    padding: 30px;  /* 内容往内缩 */
+  }
+
+  /* 示例二：margin 外边距 */
+  .margin-demo {
+    margin: 30px;   /* 整个盒子往外推 */
+  }
+</style>
+</head>
+<body>
+
+<h2>1️⃣ padding（内边距）示例</h2>
+<div class="box padding-demo">
+  我有 30px 的 <strong>padding</strong>，  
+  所以文字离边框更远，看起来更“宽松”。
+</div>
+
+<h2>2️⃣ margin（外边距）示例</h2>
+<div class="box margin-demo">
+  我有 30px 的 <strong>margin</strong>，  
+  所以整个盒子与外界之间有空隙。
+</div>
+
+</body>
+</html>

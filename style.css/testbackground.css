@@ -1,0 +1,13 @@
+body {
+  background-color: lightblue;
+  color: darkblue;
+  font-family: Arial;
+}
+
+h1 {
+  color: red;
+}
+
+a {
+  color: green;
+}

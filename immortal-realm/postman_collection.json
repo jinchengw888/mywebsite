@@ -1,0 +1,402 @@
+{
+  "info": {
+    "name": "仙灵纪元 API",
+    "description": "Immortal Realm Game API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "认证",
+      "item": [
+        {
+          "name": "注册",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newplayer@immortal-realm.com\",\n  \"password\": \"Player123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "登录",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.access_token) {",
+                  "  pm.environment.set('token', response.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@immortal-realm.com\",\n  \"password\": \"Test123456!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "获取个人信息",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "角色",
+      "item": [
+        {
+          "name": "获取角色信息",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/character",
+              "host": ["{{baseUrl}}"],
+              "path": ["character"]
+            }
+          }
+        },
+        {
+          "name": "创建角色",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"我的仙灵\",\n  \"sect\": \"tianxuan\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/character/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["character", "create"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "战斗",
+      "item": [
+        {
+          "name": "模拟战斗",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allyTeam\": [\n    {\n      \"id\": \"player1\",\n      \"name\": \"测试仙灵\",\n      \"type\": \"player\",\n      \"side\": \"ally\",\n      \"hp\": 230,\n      \"maxHp\": 230,\n      \"mp\": 308,\n      \"maxMp\": 308,\n      \"atk\": 43,\n      \"def\": 38,\n      \"matk\": 62,\n      \"mdef\": 42,\n      \"spd\": 67,\n      \"crit\": 7,\n      \"skills\": [\n        {\n          \"id\": \"thunder_strike\",\n          \"name\": \"雷霆一击\",\n          \"mpCost\": 20,\n          \"type\": \"magic_damage\",\n          \"target\": \"single\",\n          \"power\": 120\n        }\n      ]\n    },\n    {\n      \"id\": \"pet1\",\n      \"name\": \"小灵狐\",\n      \"type\": \"pet\",\n      \"side\": \"ally\",\n      \"hp\": 130,\n      \"maxHp\": 130,\n      \"mp\": 0,\n      \"maxMp\": 0,\n      \"atk\": 35,\n      \"def\": 27,\n      \"matk\": 33,\n      \"mdef\": 27,\n      \"spd\": 90,\n      \"crit\": 5,\n      \"skills\": [\n        {\n          \"id\": \"quick_attack\",\n          \"name\": \"快速攻击\",\n          \"mpCost\": 0,\n          \"type\": \"physical_damage\",\n          \"target\": \"single\",\n          \"power\": 100\n        }\n      ]\n    }\n  ],\n  \"enemyTeam\": [\n    {\n      \"id\": \"enemy1\",\n      \"name\": \"史莱姆\",\n      \"type\": \"enemy\",\n      \"side\": \"enemy\",\n      \"hp\": 50,\n      \"maxHp\": 50,\n      \"mp\": 0,\n      \"maxMp\": 0,\n      \"atk\": 15,\n      \"def\": 10,\n      \"matk\": 10,\n      \"mdef\": 8,\n      \"spd\": 30,\n      \"crit\": 2,\n      \"skills\": []\n    },\n    {\n      \"id\": \"enemy2\",\n      \"name\": \"野狼\",\n      \"type\": \"enemy\",\n      \"side\": \"enemy\",\n      \"hp\": 60,\n      \"maxHp\": 60,\n      \"mp\": 0,\n      \"maxMp\": 0,\n      \"atk\": 20,\n      \"def\": 12,\n      \"matk\": 8,\n      \"mdef\": 10,\n      \"spd\": 35,\n      \"crit\": 5,\n      \"skills\": []\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/battle/simulate",
+              "host": ["{{baseUrl}}"],
+              "path": ["battle", "simulate"]
+            }
+          }
+        },
+        {
+          "name": "开始副本",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/battle/instance/dungeon_demon_cave/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["battle", "instance", "dungeon_demon_cave", "start"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "宠物",
+      "item": [
+        {
+          "name": "获取宠物列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pet",
+              "host": ["{{baseUrl}}"],
+              "path": ["pet"]
+            }
+          }
+        },
+        {
+          "name": "捕捉宠物",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"petTemplateId\": \"flame_bird\",\n  \"battleId\": \"battle_123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pet/capture",
+              "host": ["{{baseUrl}}"],
+              "path": ["pet", "capture"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "任务",
+      "item": [
+        {
+          "name": "获取日常任务",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/quest/daily",
+              "host": ["{{baseUrl}}"],
+              "path": ["quest", "daily"]
+            }
+          }
+        },
+        {
+          "name": "接受任务",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/quest/daily_ghost_hunt/accept",
+              "host": ["{{baseUrl}}"],
+              "path": ["quest", "daily_ghost_hunt", "accept"]
+            }
+          }
+        },
+        {
+          "name": "完成任务",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/quest/daily_ghost_hunt/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["quest", "daily_ghost_hunt", "complete"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "背包",
+      "item": [
+        {
+          "name": "获取背包",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/inventory",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory"]
+            }
+          }
+        },
+        {
+          "name": "使用物品",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"hp_potion_small\",\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/inventory/use",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory", "use"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "体力",
+      "item": [
+        {
+          "name": "获取体力",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/stamina",
+              "host": ["{{baseUrl}}"],
+              "path": ["stamina"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "静态数据",
+      "item": [
+        {
+          "name": "获取门派数据",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/sects",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "sects"]
+            }
+          }
+        },
+        {
+          "name": "获取宠物模板",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/pets",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "pets"]
+            }
+          }
+        },
+        {
+          "name": "获取物品数据",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "items"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

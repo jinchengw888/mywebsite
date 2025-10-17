@@ -1,0 +1,134 @@
+{
+  "pets": [
+    {
+      "id": "pet_001",
+      "name": "青云狐",
+      "rarity": "common",
+      "type": "balance",
+      "icon": "🦊",
+      "description": "灵巧的青云狐，平衡型宠物",
+      "baseStats": {
+        "hp": 80,
+        "maxHp": 80,
+        "atk": 20,
+        "def": 15,
+        "matk": 15,
+        "mdef": 15,
+        "spd": 35
+      },
+      "skills": ["pet_scratch", "pet_bite"],
+      "growthRate": {
+        "hp": 8,
+        "atk": 2,
+        "def": 1.5,
+        "matk": 1.5,
+        "mdef": 1.5,
+        "spd": 3
+      }
+    },
+    {
+      "id": "pet_002",
+      "name": "烈焰虎",
+      "rarity": "excellent",
+      "type": "physical",
+      "icon": "🐯",
+      "description": "凶猛的烈焰虎，物理攻击型",
+      "baseStats": {
+        "hp": 100,
+        "maxHp": 100,
+        "atk": 30,
+        "def": 20,
+        "matk": 10,
+        "mdef": 15,
+        "spd": 30
+      },
+      "skills": ["pet_scratch", "pet_roar", "flame_claw"],
+      "growthRate": {
+        "hp": 10,
+        "atk": 3,
+        "def": 2,
+        "matk": 1,
+        "mdef": 1.5,
+        "spd": 2.5
+      }
+    },
+    {
+      "id": "pet_003",
+      "name": "冰霜鸟",
+      "rarity": "rare",
+      "type": "magic",
+      "icon": "🦅",
+      "description": "神秘的冰霜鸟，法术攻击型",
+      "baseStats": {
+        "hp": 90,
+        "maxHp": 90,
+        "atk": 15,
+        "def": 15,
+        "matk": 35,
+        "mdef": 25,
+        "spd": 40
+      },
+      "skills": ["pet_peck", "ice_shard", "frost_nova"],
+      "growthRate": {
+        "hp": 9,
+        "atk": 1.5,
+        "def": 1.5,
+        "matk": 3.5,
+        "mdef": 2.5,
+        "spd": 3.5
+      }
+    },
+    {
+      "id": "pet_004",
+      "name": "玄武龟",
+      "rarity": "epic",
+      "type": "tank",
+      "icon": "🐢",
+      "description": "坚韧的玄武龟，防御型宠物",
+      "baseStats": {
+        "hp": 150,
+        "maxHp": 150,
+        "atk": 15,
+        "def": 40,
+        "matk": 10,
+        "mdef": 35,
+        "spd": 20
+      },
+      "skills": ["pet_bite", "shell_defense", "water_shield"],
+      "growthRate": {
+        "hp": 15,
+        "atk": 1.5,
+        "def": 4,
+        "matk": 1,
+        "mdef": 3.5,
+        "spd": 1.5
+      }
+    },
+    {
+      "id": "pet_005",
+      "name": "金翅鹏",
+      "rarity": "legendary",
+      "type": "speed",
+      "icon": "🦅",
+      "description": "传说中的金翅鹏，速度型宠物",
+      "baseStats": {
+        "hp": 120,
+        "maxHp": 120,
+        "atk": 35,
+        "def": 25,
+        "matk": 30,
+        "mdef": 25,
+        "spd": 60
+      },
+      "skills": ["pet_peck", "wind_slash", "lightning_dive", "divine_wind"],
+      "growthRate": {
+        "hp": 12,
+        "atk": 3.5,
+        "def": 2.5,
+        "matk": 3,
+        "mdef": 2.5,
+        "spd": 5
+      }
+    }
+  ]
+}

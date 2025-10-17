@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仙灵纪元 - 回合制MMORPG</title>
+    <link rel="stylesheet" href="immortal-realm.css">
+</head>
+<body>
+    <div id="game-app">
+        <!-- 登录界面 -->
+        <div id="login-screen" class="screen active">
+            <div class="login-box">
+                <h1 class="game-logo">仙灵纪元</h1>
+                <p class="game-slogan">Immortal Realm</p>
+                <input type="text" id="player-name-input" placeholder="输入角色名" maxlength="8">
+                <button class="btn-primary" id="enter-game-btn">进入游戏</button>
+            </div>
+        </div>
+
+        <!-- 门派选择 -->
+        <div id="sect-select-screen" class="screen">
+            <h2>选择你的门派</h2>
+            <div class="sect-grid">
+                <div class="sect-card" data-sect="tianxuan">
+                    <div class="sect-icon">⚡</div>
+                    <h3>天玄宗</h3>
+                    <p class="sect-type">法术输出</p>
+                    <div class="sect-stats">
+                        <div>气血: 150 | 法力: 200</div>
+                        <div>攻击: 35 | 防御: 20 | 速度: 45</div>
+                    </div>
+                    <p class="sect-desc">御雷控电，群攻专家</p>
+                </div>
+                <div class="sect-card" data-sect="jianxin">
+                    <div class="sect-icon">⚔️</div>
+                    <h3>剑心派</h3>
+                    <p class="sect-type">物理输出</p>
+                    <div class="sect-stats">
+                        <div>气血: 200 | 法力: 100</div>
+                        <div>攻击: 50 | 防御: 25 | 速度: 40</div>
+                    </div>
+                    <p class="sect-desc">剑气纵横，单体爆发</p>
+                </div>
+                <div class="sect-card" data-sect="lingyin">
+                    <div class="sect-icon">🌸</div>
+                    <h3>灵音阁</h3>
+                    <p class="sect-type">辅助治疗</p>
+                    <div class="sect-stats">
+                        <div>气血: 180 | 法力: 180</div>
+                        <div>攻击: 25 | 防御: 28 | 速度: 55</div>
+                    </div>
+                    <p class="sect-desc">音律治愈，救死扶伤</p>
+                </div>
+                <div class="sect-card" data-sect="youming">
+                    <div class="sect-icon">🌙</div>
+                    <h3>幽冥殿</h3>
+                    <p class="sect-type">封印控制</p>
+                    <div class="sect-stats">
+                        <div>气血: 170 | 法力: 160</div>
+                        <div>攻击: 30 | 防御: 30 | 速度: 50</div>
+                    </div>
+                    <p class="sect-desc">封印控场，诅咒之力</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主游戏界面 -->
+        <div id="main-game-screen" class="screen">
+            <!-- 顶部导航栏 -->
+            <div id="top-nav">
+                <div class="nav-left">
+                    <div class="player-avatar">👤</div>
+                    <div class="player-info-bar">
+                        <div class="player-name-level">
+                            <span id="nav-player-name">玩家</span>
+                            <span class="level-badge">Lv.<span id="nav-level">1</span></span>
+                        </div>
+                        <div class="resource-bars">
+                            <div class="mini-bar hp-mini">
+                                <div class="mini-bar-fill" id="nav-hp-fill"></div>
+                                <span class="mini-bar-text" id="nav-hp-text">100/100</span>
+                            </div>
+                            <div class="mini-bar mp-mini">
+                                <div class="mini-bar-fill" id="nav-mp-fill"></div>
+                                <span class="mini-bar-text" id="nav-mp-text">50/50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-center">
+                    <div class="currency-display">
+                        <span>💰 <span id="nav-gold">1000</span></span>
+                        <span>💎 <span id="nav-gems">100</span></span>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="nav-btn" onclick="game.openPanel('settings')">⚙️</button>
+                </div>
+            </div>
+
+            <!-- 主内容区 -->
+            <div id="main-content">
+                <!-- 左侧菜单 -->
+                <div id="left-menu">
+                    <button class="menu-btn active" data-view="home">🏠 主城</button>
+                    <button class="menu-btn" data-view="daily">📋 日常</button>
+                    <button class="menu-btn" data-view="dungeon">🗡️ 副本</button>
+                    <button class="menu-btn" data-view="arena">⚔️ 竞技</button>
+                    <button class="menu-btn" data-view="social">👥 社交</button>
+                </div>
+
+                <!-- 中间内容区 -->
+                <div id="center-view">
+                    <!-- 主城视图 -->
+                    <div id="home-view" class="view-panel active">
+                        <h2>仙灵主城</h2>
+                        <div class="city-actions">
+                            <div class="action-card" onclick="game.startDaily('ghost')">
+                                <div class="action-icon">👻</div>
+                                <h3>捉鬼任务</h3>
+                                <p>消灭作乱的妖鬼</p>
+                                <span class="reward-tag">+经验 +金币</span>
+                            </div>
+                            <div class="action-card" onclick="game.startDaily('patrol')">
+                                <div class="action-icon">🗺️</div>
+                                <h3>巡逻任务</h3>
+                                <p>巡视各地保平安</p>
+                                <span class="reward-tag">+经验 +道具</span>
+                            </div>
+                            <div class="action-card" onclick="game.openPanel('shop')">
+                                <div class="action-icon">🏪</div>
+                                <h3>商店</h3>
+                                <p>购买装备和道具</p>
+                            </div>
+                            <div class="action-card" onclick="game.openPanel('forge')">
+                                <div class="action-icon">⚒️</div>
+                                <h3>锻造</h3>
+                                <p>强化装备和宝石</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 日常视图 -->
+                    <div id="daily-view" class="view-panel">
+                        <h2>每日任务</h2>
+                        <div id="daily-list" class="task-list"></div>
+                    </div>
+
+                    <!-- 副本视图 -->
+                    <div id="dungeon-view" class="view-panel">
+                        <h2>副本挑战</h2>
+                        <div id="dungeon-list" class="dungeon-grid"></div>
+                    </div>
+
+                    <!-- 竞技视图 -->
+                    <div id="arena-view" class="view-panel">
+                        <h2>竞技场</h2>
+                        <p>PVP功能开发中...</p>
+                    </div>
+
+                    <!-- 社交视图 -->
+                    <div id="social-view" class="view-panel">
+                        <h2>社交系统</h2>
+                        <div class="social-tabs">
+                            <button class="tab-btn active" data-tab="team">组队</button>
+                            <button class="tab-btn" data-tab="friends">好友</button>
+                            <button class="tab-btn" data-tab="guild">帮派</button>
+                        </div>
+                        <div id="social-content"></div>
+                    </div>
+                </div>
+
+                <!-- 右侧面板 -->
+                <div id="right-panel">
+                    <div class="panel-section">
+                        <h3>快捷栏</h3>
+                        <div class="quick-buttons">
+                            <button class="quick-btn" onclick="game.openPanel('character')">
+                                <span>👤</span><span>角色</span>
+                            </button>
+                            <button class="quick-btn" onclick="game.openPanel('pet')">
+                                <span>🐾</span><span>宠物</span>
+                            </button>
+                            <button class="quick-btn" onclick="game.openPanel('bag')">
+                                <span>🎒</span><span>背包</span>
+                            </button>
+                            <button class="quick-btn" onclick="game.openPanel('skills')">
+                                <span>✨</span><span>技能</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-section">
+                        <h3>在线玩家</h3>
+                        <div id="online-players" class="player-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 战斗界面 -->
+        <div id="battle-screen" class="screen">
+            <div class="battle-container">
+                <div class="battle-header">
+                    <h2 id="battle-title">战斗中</h2>
+                    <div class="battle-round">第 <span id="battle-round-num">1</span> 回合</div>
+                </div>
+
+                <div class="battle-field">
+                    <!-- 我方队伍 -->
+                    <div class="battle-team ally-team">
+                        <div class="battle-unit" id="player-unit">
+                            <div class="unit-sprite">👤</div>
+                            <div class="unit-name">玩家</div>
+                            <div class="unit-bars">
+                                <div class="unit-bar hp-bar">
+                                    <div class="bar-fill" id="player-hp-bar"></div>
+                                </div>
+                                <div class="unit-bar mp-bar">
+                                    <div class="bar-fill" id="player-mp-bar"></div>
+                                </div>
+                            </div>
+                            <div class="unit-hp-text" id="player-hp-text">100/100</div>
+                            <div class="unit-buffs" id="player-buffs"></div>
+                        </div>
+                        <div class="battle-unit" id="pet-unit">
+                            <div class="unit-sprite">🐾</div>
+                            <div class="unit-name">宠物</div>
+                            <div class="unit-bars">
+                                <div class="unit-bar hp-bar">
+                                    <div class="bar-fill" id="pet-hp-bar"></div>
+                                </div>
+                            </div>
+                            <div class="unit-hp-text" id="pet-hp-text">80/80</div>
+                            <div class="unit-buffs" id="pet-buffs"></div>
+                        </div>
+                    </div>
+
+                    <!-- 敌方队伍 -->
+                    <div class="battle-team enemy-team" id="enemy-team"></div>
+                </div>
+
+                <div class="battle-log" id="battle-log"></div>
+
+                <div class="battle-controls">
+                    <div class="battle-actions" id="battle-actions">
+                        <button class="battle-btn" onclick="game.battleCommand('attack')">⚔️ 攻击</button>
+                        <button class="battle-btn" onclick="game.battleCommand('skill')">✨ 技能</button>
+                        <button class="battle-btn" onclick="game.battleCommand('item')">💊 道具</button>
+                        <button class="battle-btn" onclick="game.battleCommand('pet')">🐾 宠物</button>
+                        <button class="battle-btn" onclick="game.battleCommand('defend')">🛡️ 防御</button>
+                        <button class="battle-btn" onclick="game.battleCommand('auto')">🤖 自动</button>
+                        <button class="battle-btn" onclick="game.battleCommand('escape')">🏃 逃跑</button>
+                    </div>
+                    <div id="skill-select" class="sub-panel" style="display:none;"></div>
+                    <div id="target-select" class="sub-panel" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通用弹窗 -->
+        <div id="modal-overlay" class="modal-overlay">
+            <div class="modal-panel">
+                <button class="modal-close" onclick="game.closeModal()">✕</button>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="immortal-realm.js"></script>
+</body>
+</html>

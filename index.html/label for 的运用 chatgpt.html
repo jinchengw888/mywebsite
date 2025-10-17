@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>label for 绑定演示</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial; margin: 32px; line-height: 1.65; }
+  fieldset { margin-bottom: 20px; padding: 16px 20px; border-radius: 10px; }
+  label { margin-right: 10px; cursor: pointer; }
+  .row { margin: 8px 0; }
+  input, select, textarea, output { padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; }
+  output { display: inline-block; min-width: 3ch; text-align: right; }
+</style>
+</head>
+<body>
+
+<h1>✅ label 绑定与交互演示</h1>
+
+<!-- 1) 文本输入：for + id -->
+<fieldset>
+  <legend>1) 文本输入（for + id 绑定）</legend>
+  <div class="row">
+    <label for="username">用户名：</label>
+    <input id="username" name="username" type="text" placeholder="点击左侧文字试试" />
+  </div>
+  <div class="row">
+    <label for="pwd">密码：</label>
+    <input id="pwd" name="password" type="password" placeholder="点击“密码”聚焦" />
+  </div>
+</fieldset>
+
+<!-- 2) 单选 / 复选：for + id；也演示 label 包裹写法 -->
+<fieldset>
+  <legend>2) 单选与复选</legend>
+
+  <!-- 单选：for + id -->
+  <div class="row">
+    <span>性别：</span>
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">男</label>
+
+    <input type="radio" id="female" name="gender" value="female" style="margin-left:16px">
+    <label for="female">女</label>
+  </div>
+
+  <!-- 复选：label 直接包裹（无需 for） -->
+  <div class="row">
+    <span>爱好（包裹写法）：</span>
+    <label><input type="checkbox" name="hobby" value="music"> 音乐</label>
+    <label><input type="checkbox" name="hobby" value="sports"> 运动</label>
+    <label><input type="checkbox" name="hobby" value="reading"> 阅读</label>
+  </div>
+</fieldset>
+
+<!-- 3) 下拉与文本域：for + id -->
+<fieldset>
+  <legend>3) 下拉（select）与文本域（textarea）</legend>
+  <div class="row">
+    <label for="city">城市：</label>
+    <select id="city" name="city">
+      <option value="">（请选择）</option>
+      <option value="beijing">北京</option>
+      <option value="shanghai">上海</option>
+      <option value="guangzhou">广州</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="msg">留言：</label><br>
+    <textarea id="msg" name="message" rows="4" cols="40" placeholder="点击“留言”文字会聚焦到这里"></textarea>
+  </div>
+</fieldset>
+
+<!-- 4) output：for + id，滑块控制 -->
+<fieldset>
+  <legend>4) output（结果输出）</legend>
+  <div class="row">
+    <label for="amount">金额（拖动滑块）：</label>
+    <input type="range" id="amount" min="0" max="100" value="30" />
+    <label for="result">结果：</label>
+    <output id="result">30</output>
+  </div>
+</fieldset>
+
+<script>
+  // 让 range 改变时同步到 output（演示 label for="result" 可关联 output）
+  const amount = document.getElementById('amount');
+  const result = document.getElementById('result');
+  amount.addEventListener('input', () => { result.value = amount.value; });
+</script>
+
+</body>
+</html>

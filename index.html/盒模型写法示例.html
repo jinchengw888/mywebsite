@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>盒模型结构图</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f5f5f5;
+  padding: 40px;
+}
+
+/* 外层容器，用于居中显示 */
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+/* 盒模型 */
+.box {
+  width: 300px;              /* 内容区宽度 */
+  height: 150px;             /* 内容区高度 */
+  background-color: #90caf9; /* content 内容区（浅蓝） */
+  padding: 20px;             /* 内边距 */
+  border: 10px solid #1e88e5; /* 边框（深蓝） */
+  margin: 30px;              /* 外边距 */
+  box-sizing: content-box;   /* 默认模式 */
+  position: relative;
+}
+
+/* 标注文字样式 */
+.label {
+  position: absolute;
+  font-size: 14px;
+  color: #333;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* 标注位置 */
+.label.margin { top: -25px; left: 40%; }
+.label.border { top: 10px; right: -90px; }
+.label.padding { bottom: -25px; left: 40%; }
+.label.content { top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>📦 CSS 盒模型（Box Model）图解</h1>
+<div class="container">
+  <div class="box">
+    <span class="label margin">margin（外边距）</span>
+    <span class="label border">border（边框）</span>
+    <span class="label padding">padding（内边距）</span>
+    <span class="label content">content（内容区）</span>
+  </div>
+</div>
+
+<p>👉 “盒模型”由四层组成：</p>
+<ul>
+  <li><b>content：</b> 内容区（文字或图片所在）</li>
+  <li><b>padding：</b> 内容与边框之间的距离</li>
+  <li><b>border：</b> 边框线厚度（决定“深度感”）</li>
+  <li><b>margin：</b> 元素与外部元素的间距</li>
+</ul>
+
+</body>
+</html>

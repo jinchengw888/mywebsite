@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦幻世界 - 开放世界RPG</title>
+    <link rel="stylesheet" href="dream-world.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen active">
+            <div class="title-box">
+                <h1 class="game-title">梦幻世界</h1>
+                <p class="subtitle">Dream World RPG</p>
+                <button class="btn-start" id="start-btn">开始冒险</button>
+            </div>
+        </div>
+
+        <!-- 角色创建 -->
+        <div id="character-creation" class="screen">
+            <h2>创建角色</h2>
+            <div class="creation-form">
+                <label>角色名称：<input type="text" id="char-name" value="冒险者" maxlength="10"></label>
+                <div class="class-selection">
+                    <h3>选择职业</h3>
+                    <div class="class-grid">
+                        <div class="class-card" onclick="game.selectClass('warrior')">
+                            <div class="class-icon">⚔️</div>
+                            <div class="class-name">战士</div>
+                        </div>
+                        <div class="class-card" onclick="game.selectClass('mage')">
+                            <div class="class-icon">🔮</div>
+                            <div class="class-name">法师</div>
+                        </div>
+                        <div class="class-card" onclick="game.selectClass('priest')">
+                            <div class="class-icon">🙏</div>
+                            <div class="class-name">牧师</div>
+                        </div>
+                        <div class="class-card" onclick="game.selectClass('rogue')">
+                            <div class="class-icon">🗡️</div>
+                            <div class="class-name">刺客</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div id="game-world" class="screen">
+            <!-- 顶部HUD -->
+            <div id="hud">
+                <div class="hud-left">
+                    <div class="player-avatar">👤</div>
+                    <div class="player-stats">
+                        <div class="player-name" id="hud-name">冒险者</div>
+                        <div class="stat-bar">
+                            <span class="stat-label">HP</span>
+                            <div class="bar hp-bar">
+                                <div class="bar-fill" id="hud-hp-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="stat-value" id="hud-hp">100/100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <span class="stat-label">MP</span>
+                            <div class="bar mp-bar">
+                                <div class="bar-fill" id="hud-mp-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="stat-value" id="hud-mp">50/50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-info">
+                        <div>等级: <span id="hud-level">1</span></div>
+                        <div>金币: <span id="hud-gold">100</span></div>
+                        <div>位置: <span id="hud-location">新手村</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏画布 -->
+            <div id="game-canvas-container">
+                <canvas id="game-canvas" width="800" height="600"></canvas>
+            </div>
+
+            <!-- 底部控制栏 -->
+            <div id="control-bar">
+                <button class="control-btn" onclick="game.openMenu('character')">
+                    <span class="btn-icon">👤</span>
+                    <span>角色</span>
+                </button>
+                <button class="control-btn" onclick="game.openMenu('inventory')">
+                    <span class="btn-icon">🎒</span>
+                    <span>背包</span>
+                </button>
+                <button class="control-btn" onclick="game.openMenu('skills')">
+                    <span class="btn-icon">✨</span>
+                    <span>技能</span>
+                </button>
+                <button class="control-btn" onclick="game.openMenu('pets')">
+                    <span class="btn-icon">🐾</span>
+                    <span>宠物</span>
+                </button>
+                <button class="control-btn" onclick="game.openMenu('quests')">
+                    <span class="btn-icon">📜</span>
+                    <span>任务</span>
+                </button>
+                <button class="control-btn" onclick="game.openMenu('map')">
+                    <span class="btn-icon">🗺️</span>
+                    <span>地图</span>
+                </button>
+            </div>
+
+            <!-- 移动提示 -->
+            <div id="movement-hint">
+                🖱️ 点击地图移动 | ⌨️ 使用 ↑↓←→ 或 WASD 移动
+            </div>
+        </div>
+
+        <!-- 对话框 -->
+        <div id="dialog-box" style="display: none;">
+            <div class="dialog-content">
+                <div class="npc-info">
+                    <span class="npc-icon" id="dialog-icon">👨</span>
+                    <span class="npc-name" id="dialog-name">NPC</span>
+                </div>
+                <div class="dialog-text" id="dialog-text"></div>
+                <div class="dialog-options" id="dialog-options"></div>
+            </div>
+        </div>
+
+        <!-- 战斗界面 -->
+        <div id="battle-screen" class="screen">
+            <div class="battle-container">
+                <h2>战斗</h2>
+                <div class="battle-area">
+                    <div class="battle-player">
+                        <div class="battle-sprite" id="battle-player-sprite">🧙</div>
+                        <div class="battle-name" id="battle-player-name">玩家</div>
+                        <div class="battle-hp">
+                            <div class="bar hp-bar">
+                                <div class="bar-fill" id="battle-player-hp" style="width: 100%"></div>
+                            </div>
+                            <span id="battle-player-hp-text">100/100</span>
+                        </div>
+                    </div>
+                    <div class="battle-vs">VS</div>
+                    <div class="battle-enemy">
+                        <div class="battle-sprite" id="battle-enemy-sprite">👹</div>
+                        <div class="battle-name" id="battle-enemy-name">敌人</div>
+                        <div class="battle-hp">
+                            <div class="bar hp-bar">
+                                <div class="bar-fill" id="battle-enemy-hp" style="width: 100%"></div>
+                            </div>
+                            <span id="battle-enemy-hp-text">50/50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="battle-log" id="battle-log"></div>
+                <div class="battle-actions">
+                    <button class="battle-btn" onclick="game.battleAction('attack')">⚔️ 攻击</button>
+                    <button class="battle-btn" onclick="game.battleAction('skill')">✨ 技能</button>
+                    <button class="battle-btn" onclick="game.battleAction('item')">💊 物品</button>
+                    <button class="battle-btn" onclick="game.battleAction('escape')">🏃 逃跑</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 菜单界面 -->
+        <div id="menu-overlay" style="display: none;">
+            <div class="menu-panel">
+                <button class="menu-close" onclick="game.closeMenu()">✕</button>
+                <div id="menu-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dream-world.js"></script>
+    <script>
+        // 确保game对象已加载
+        window.addEventListener('load', function() {
+            console.log('游戏已加载', game);
+            
+            // 绑定开始按钮
+            const startBtn = document.getElementById('start-btn');
+            if (startBtn) {
+                startBtn.addEventListener('click', function() {
+                    console.log('按钮被点击');
+                    game.startGame();
+                });
+                console.log('开始按钮已绑定');
+            } else {
+                console.error('找不到开始按钮');
+            }
+        });
+    </script>
+</body>
+</html>

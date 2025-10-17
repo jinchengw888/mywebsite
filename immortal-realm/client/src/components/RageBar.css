@@ -1,0 +1,118 @@
+.rage-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.rage-label {
+  font-weight: bold;
+  color: #ff6600;
+  min-width: 50px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.rage-bar-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.rage-bar {
+  position: relative;
+  height: 28px;
+  background: linear-gradient(to bottom, #1a1a1a, #000);
+  border: 2px solid #333;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.rage-bar.full {
+  border-color: #ff6600;
+  animation: glow-border 1s infinite;
+}
+
+@keyframes glow-border {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 102, 0, 1);
+  }
+}
+
+.rage-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ff4500, #ff6600, #ff8800);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 102, 0, 0.6);
+}
+
+.rage-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.rage-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 2px black;
+  pointer-events: none;
+}
+
+.ultimate-btn {
+  padding: 8px 20px;
+  background: linear-gradient(135deg, #ff4500, #ff6600);
+  border: 2px solid #ffd700;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+  white-space: nowrap;
+}
+
+.ultimate-btn:hover {
+  transform: scale(1.05);
+}
+
+.ultimate-btn.pulse {
+  animation: pulse-btn 1s infinite;
+}
+
+@keyframes pulse-btn {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 1);
+  }
+}

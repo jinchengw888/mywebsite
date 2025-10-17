@@ -1,0 +1,141 @@
+{
+  "weaponTypes": {
+    "sword": {
+      "name": "剑",
+      "attackType": "slash",
+      "socketPosition": { "x": 10, "y": -20, "rotation": -45 },
+      "attackAnimation": {
+        "frames": 8,
+        "effect": "slash_trail"
+      }
+    },
+    "spear": {
+      "name": "枪",
+      "attackType": "thrust",
+      "socketPosition": { "x": 15, "y": -25, "rotation": -30 },
+      "attackAnimation": {
+        "frames": 6,
+        "effect": "thrust_line"
+      }
+    },
+    "staff": {
+      "name": "法杖",
+      "attackType": "magic",
+      "socketPosition": { "x": 8, "y": -30, "rotation": -60 },
+      "attackAnimation": {
+        "frames": 10,
+        "effect": "magic_circle"
+      }
+    },
+    "blade": {
+      "name": "刀",
+      "attackType": "sweep",
+      "socketPosition": { "x": 12, "y": -18, "rotation": -50 },
+      "attackAnimation": {
+        "frames": 7,
+        "effect": "sweep_arc"
+      }
+    }
+  },
+  "weapons": [
+    {
+      "itemId": "sword_novice",
+      "name": "新手剑",
+      "type": "sword",
+      "rarity": "common",
+      "levelReq": 1,
+      "stats": { "atk": 15, "matk": 5 },
+      "sprite": "sword_1",
+      "sellPrice": 50,
+      "buyPrice": 100
+    },
+    {
+      "itemId": "sword_iron",
+      "name": "铁剑",
+      "type": "sword",
+      "rarity": "common",
+      "levelReq": 10,
+      "stats": { "atk": 30, "matk": 10 },
+      "sprite": "sword_2",
+      "sellPrice": 200,
+      "buyPrice": 400
+    },
+    {
+      "itemId": "sword_steel",
+      "name": "钢剑",
+      "type": "sword",
+      "rarity": "excellent",
+      "levelReq": 20,
+      "stats": { "atk": 50, "matk": 15, "crit": 3 },
+      "sprite": "sword_3",
+      "sellPrice": 500,
+      "buyPrice": 1000
+    },
+    {
+      "itemId": "spear_novice",
+      "name": "新手枪",
+      "type": "spear",
+      "rarity": "common",
+      "levelReq": 1,
+      "stats": { "atk": 18, "spd": 5 },
+      "sprite": "spear_1",
+      "sellPrice": 50,
+      "buyPrice": 100
+    },
+    {
+      "itemId": "spear_bronze",
+      "name": "青铜枪",
+      "type": "spear",
+      "rarity": "common",
+      "levelReq": 10,
+      "stats": { "atk": 35, "spd": 8 },
+      "sprite": "spear_2",
+      "sellPrice": 200,
+      "buyPrice": 400
+    },
+    {
+      "itemId": "staff_novice",
+      "name": "新手法杖",
+      "type": "staff",
+      "rarity": "common",
+      "levelReq": 1,
+      "stats": { "matk": 20, "mp": 30 },
+      "sprite": "staff_1",
+      "sellPrice": 50,
+      "buyPrice": 100
+    },
+    {
+      "itemId": "staff_oak",
+      "name": "橡木法杖",
+      "type": "staff",
+      "rarity": "common",
+      "levelReq": 10,
+      "stats": { "matk": 40, "mp": 50, "mdef": 10 },
+      "sprite": "staff_2",
+      "sellPrice": 200,
+      "buyPrice": 400
+    },
+    {
+      "itemId": "blade_novice",
+      "name": "新手刀",
+      "type": "blade",
+      "rarity": "common",
+      "levelReq": 1,
+      "stats": { "atk": 16, "crit": 2 },
+      "sprite": "blade_1",
+      "sellPrice": 50,
+      "buyPrice": 100
+    },
+    {
+      "itemId": "blade_curved",
+      "name": "弯刀",
+      "type": "blade",
+      "rarity": "common",
+      "levelReq": 10,
+      "stats": { "atk": 32, "crit": 5, "spd": 3 },
+      "sprite": "blade_2",
+      "sellPrice": 200,
+      "buyPrice": 400
+    }
+  ]
+}

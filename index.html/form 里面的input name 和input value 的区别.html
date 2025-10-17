@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>input name 与 value 的区别演示</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      line-height: 1.8;
+    }
+    form {
+      background: #f7f7f7;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      background: #0078d4;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    pre {
+      background: #e8f0fe;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>💡 input 的 name 和 value 演示</h2>
+
+  <form id="myForm">
+    <label for="user">用户名 (name="username")：</label>
+    <input id="user" name="username" type="text" value="Alice">
+
+    <label for="email">邮箱 (name="email")：</label>
+    <input id="email" name="email" type="email" placeholder="请输入邮箱">
+
+    <label>性别 (name="gender")：</label>
+    <input type="radio" id="male" name="gender" value="male"> 男
+    <input type="radio" id="female" name="gender" value="female"> 女
+
+    <label>
+      <input type="checkbox" name="subscribe" value="yes" checked> 订阅新闻邮件
+    </label>
+
+    <button type="submit">提交表单</button>
+  </form>
+
+  <h3>📦 提交结果（模拟服务器收到的数据）：</h3>
+  <pre id="output">等待提交...</pre>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const output = document.getElementById("output");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // 阻止真的提交
+      const formData = new FormData(form);
+      let result = "";
+      for (const [name, value] of formData.entries()) {
+        result += `${name} = ${value}\n`;
+      }
+      output.textContent = result || "（没有数据提交）";
+    });
+  </script>
+
+</body>
+</html>

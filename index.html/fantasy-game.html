@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦幻西游 - 回合制RPG</title>
+    <link rel="stylesheet" href="fantasy-game.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="title-container">
+                <h1 class="game-title">梦幻西游</h1>
+                <p class="game-subtitle">Fantasy Westward Journey</p>
+            </div>
+            <button class="btn-primary" onclick="game.showSectSelect()">开始冒险</button>
+            <div class="clouds"></div>
+        </div>
+
+        <!-- Sect Selection Screen -->
+        <div id="sect-select" class="screen">
+            <h2>选择你的门派</h2>
+            <div class="character-grid">
+                <div class="character-card" onclick="game.selectSect('dragon')">
+                    <div class="character-icon">🐉</div>
+                    <h3>龙宫</h3>
+                    <div class="stats">
+                        <p>气血: 150</p>
+                        <p>法力: 200</p>
+                        <p>攻击: 30</p>
+                        <p>防御: 25</p>
+                        <p>速度: 40</p>
+                    </div>
+                    <p class="description">法术输出，群攻专家</p>
+                </div>
+
+                <div class="character-card" onclick="game.selectSect('tang')">
+                    <div class="character-icon">⚔️</div>
+                    <h3>大唐官府</h3>
+                    <div class="stats">
+                        <p>气血: 200</p>
+                        <p>法力: 100</p>
+                        <p>攻击: 50</p>
+                        <p>防御: 30</p>
+                        <p>速度: 35</p>
+                    </div>
+                    <p class="description">物理输出，横扫千军</p>
+                </div>
+
+                <div class="character-card" onclick="game.selectSect('putuo')">
+                    <div class="character-icon">🙏</div>
+                    <h3>普陀山</h3>
+                    <div class="stats">
+                        <p>气血: 180</p>
+                        <p>法力: 180</p>
+                        <p>攻击: 25</p>
+                        <p>防御: 28</p>
+                        <p>速度: 50</p>
+                    </div>
+                    <p class="description">辅助治疗，救死扶伤</p>
+                </div>
+
+                <div class="character-card" onclick="game.selectSect('hell')">
+                    <div class="character-icon">👻</div>
+                    <h3>地府</h3>
+                    <div class="stats">
+                        <p>气血: 170</p>
+                        <p>法力: 160</p>
+                        <p>攻击: 28</p>
+                        <p>防御: 32</p>
+                        <p>速度: 45</p>
+                    </div>
+                    <p class="description">封印控制，毒伤并施</p>
+                </div>
+
+                <div class="character-card" onclick="game.selectSect('lion')">
+                    <div class="character-icon">🦁</div>
+                    <h3>狮驼岭</h3>
+                    <div class="stats">
+                        <p>气血: 220</p>
+                        <p>法力: 120</p>
+                        <p>攻击: 45</p>
+                        <p>防御: 28</p>
+                        <p>速度: 38</p>
+                    </div>
+                    <p class="description">物理群攻，鹰击长空</p>
+                </div>
+
+                <div class="character-card" onclick="game.selectSect('wuzhuang')">
+                    <div class="character-icon">🌳</div>
+                    <h3>五庄观</h3>
+                    <div class="stats">
+                        <p>气血: 190</p>
+                        <p>法力: 170</p>
+                        <p>攻击: 32</p>
+                        <p>防御: 35</p>
+                        <p>速度: 42</p>
+                    </div>
+                    <p class="description">封印控场，日月乾坤</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Top HUD -->
+            <div class="hud">
+                <div class="player-info">
+                    <h3 id="player-name">玩家</h3>
+                    <div class="level-info">
+                        <span>等级: <span id="player-level">1</span></span>
+                        <span>💰 <span id="player-gold">5000</span></span>
+                        <span>💎 <span id="player-gems">100</span></span>
+                    </div>
+                </div>
+                <div class="quest-info">
+                    <p id="current-quest">当前任务: 捕捉宠物</p>
+                </div>
+            </div>
+
+            <!-- Battle Area -->
+            <div id="battle-area" style="display: none;">
+                <div class="battle-round-info">
+                    <h3>第 <span id="battle-round">1</span> 回合</h3>
+                </div>
+                
+                <div class="battlefield">
+                    <!-- Player Team -->
+                    <div class="team player-team">
+                        <div class="unit-slot" id="player-slot">
+                            <div class="unit-sprite" id="player-sprite">🧙</div>
+                            <div class="unit-name" id="player-battle-name">玩家</div>
+                            <div class="health-bar-container">
+                                <div class="health-bar">
+                                    <div class="health-fill" id="player-health-fill" style="width: 100%"></div>
+                                </div>
+                                <div class="health-text">
+                                    <span id="player-hp">100</span>/<span id="player-max-hp">100</span>
+                                </div>
+                            </div>
+                            <div class="mana-bar-container">
+                                <div class="mana-bar">
+                                    <div class="mana-fill" id="player-mana-fill" style="width: 100%"></div>
+                                </div>
+                                <div class="mana-text">
+                                    <span id="player-mp">100</span>/<span id="player-max-mp">100</span>
+                                </div>
+                            </div>
+                            <div class="status-icons" id="player-status"></div>
+                        </div>
+
+                        <div class="unit-slot" id="pet-slot">
+                            <div class="unit-sprite" id="pet-sprite">🐾</div>
+                            <div class="unit-name" id="pet-name">宠物</div>
+                            <div class="health-bar-container">
+                                <div class="health-bar">
+                                    <div class="health-fill" id="pet-health-fill" style="width: 100%"></div>
+                                </div>
+                                <div class="health-text">
+                                    <span id="pet-hp">80</span>/<span id="pet-max-hp">80</span>
+                                </div>
+                            </div>
+                            <div class="status-icons" id="pet-status"></div>
+                        </div>
+                    </div>
+
+                    <!-- Enemy Team -->
+                    <div class="team enemy-team" id="enemy-team">
+                        <!-- Enemies will be generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Battle Log -->
+                <div class="battle-log" id="battle-log">
+                    <div class="log-entry">战斗开始！</div>
+                </div>
+
+                <!-- Action Menu -->
+                <div class="action-menu" id="action-menu">
+                    <button class="action-btn" onclick="game.showAttackMenu()">
+                        <span class="btn-icon">⚔️</span>
+                        <span>攻击</span>
+                    </button>
+                    <button class="action-btn" onclick="game.showSkillMenu()">
+                        <span class="btn-icon">✨</span>
+                        <span>法术</span>
+                    </button>
+                    <button class="action-btn" onclick="game.showItemMenu()">
+                        <span class="btn-icon">💊</span>
+                        <span>物品</span>
+                    </button>
+                    <button class="action-btn" onclick="game.showPetMenu()">
+                        <span class="btn-icon">🐾</span>
+                        <span>宠物</span>
+                    </button>
+                    <button class="action-btn" onclick="game.playerDefend()">
+                        <span class="btn-icon">🛡️</span>
+                        <span>防御</span>
+                    </button>
+                    <button class="action-btn" onclick="game.tryCapture()">
+                        <span class="btn-icon">⭕</span>
+                        <span>捕捉</span>
+                    </button>
+                    <button class="action-btn" onclick="game.tryEscape()">
+                        <span class="btn-icon">🏃</span>
+                        <span>逃跑</span>
+                    </button>
+                    <button class="action-btn" onclick="game.autoFight()">
+                        <span class="btn-icon">🤖</span>
+                        <span>自动</span>
+                    </button>
+                </div>
+
+                <!-- Skill Selection Menu -->
+                <div id="skill-menu" class="sub-menu" style="display: none;">
+                    <h3>选择法术</h3>
+                    <div id="skill-list" class="skill-grid"></div>
+                    <button class="btn-cancel" onclick="game.hideSubMenus()">返回</button>
+                </div>
+
+                <!-- Target Selection Menu -->
+                <div id="target-menu" class="sub-menu" style="display: none;">
+                    <h3>选择目标</h3>
+                    <div id="target-list" class="target-grid"></div>
+                    <button class="btn-cancel" onclick="game.hideSubMenus()">返回</button>
+                </div>
+            </div>
+
+            <!-- Town Area -->
+            <div id="town-area">
+                <div class="town-menu">
+                    <h2>🏛️ 长安城</h2>
+                    <div class="town-options">
+                        <button class="town-btn" onclick="game.startBattle()">
+                            <span>⚔️</span>
+                            <span>战斗</span>
+                        </button>
+                        <button class="town-btn" onclick="game.openPetHouse()">
+                            <span>🏠</span>
+                            <span>宠物栏</span>
+                        </button>
+                        <button class="town-btn" onclick="game.openShop()">
+                            <span>🏪</span>
+                            <span>商店</span>
+                        </button>
+                        <button class="town-btn" onclick="game.openInventory()">
+                            <span>🎒</span>
+                            <span>背包</span>
+                        </button>
+                        <button class="town-btn" onclick="game.openEquipment()">
+                            <span>⚔️</span>
+                            <span>装备</span>
+                        </button>
+                        <button class="town-btn" onclick="game.openSkillTree()">
+                            <span>📖</span>
+                            <span>技能</span>
+                        </button>
+                        <button class="town-btn" onclick="game.rest()">
+                            <span>🛏️</span>
+                            <span>休息</span>
+                        </button>
+                        <button class="town-btn" onclick="game.openQuests()">
+                            <span>📜</span>
+                            <span>任务</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pet House -->
+            <div id="pet-house" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h2>🏠 宠物栏</h2>
+                    <div id="pet-list" class="pet-grid"></div>
+                    <button class="btn-primary" onclick="game.closePetHouse()">关闭</button>
+                </div>
+            </div>
+
+            <!-- Shop -->
+            <div id="shop" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h2>🏪 商店</h2>
+                    <div class="shop-tabs">
+                        <button class="tab-btn active" onclick="game.showShopTab('items')">物品</button>
+                        <button class="tab-btn" onclick="game.showShopTab('equipment')">装备</button>
+                        <button class="tab-btn" onclick="game.showShopTab('pets')">宠物</button>
+                    </div>
+                    <div id="shop-items" class="shop-grid"></div>
+                    <button class="btn-primary" onclick="game.closeShop()">关闭</button>
+                </div>
+            </div>
+
+            <!-- Inventory -->
+            <div id="inventory" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h2>🎒 背包</h2>
+                    <div id="inventory-items" class="inventory-grid"></div>
+                    <button class="btn-primary" onclick="game.closeInventory()">关闭</button>
+                </div>
+            </div>
+
+            <!-- Equipment -->
+            <div id="equipment" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h2>⚔️ 装备栏</h2>
+                    <div class="equipment-slots">
+                        <div class="equip-slot" id="weapon-slot">
+                            <div class="slot-label">武器</div>
+                            <div class="slot-item" id="weapon-item">空</div>
+                        </div>
+                        <div class="equip-slot" id="armor-slot">
+                            <div class="slot-label">护甲</div>
+                            <div class="slot-item" id="armor-item">空</div>
+                        </div>
+                        <div class="equip-slot" id="helmet-slot">
+                            <div class="slot-label">头盔</div>
+                            <div class="slot-item" id="helmet-item">空</div>
+                        </div>
+                        <div class="equip-slot" id="boots-slot">
+                            <div class="slot-label">鞋子</div>
+                            <div class="slot-item" id="boots-item">空</div>
+                        </div>
+                        <div class="equip-slot" id="accessory-slot">
+                            <div class="slot-label">饰品</div>
+                            <div class="slot-item" id="accessory-item">空</div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="game.closeEquipment()">关闭</button>
+                </div>
+            </div>
+
+            <!-- Skill Tree -->
+            <div id="skill-tree" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h2>📖 技能树</h2>
+                    <p>技能点: <span id="skill-points">5</span></p>
+                    <div id="skill-tree-list" class="skill-tree-grid"></div>
+                    <button class="btn-primary" onclick="game.closeSkillTree()">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen">
+            <div class="result-container">
+                <h2 class="victory-title">🎉 战斗胜利！</h2>
+                <div class="rewards">
+                    <p>💫 获得经验: <span id="exp-gained">50</span></p>
+                    <p>💰 获得金币: <span id="gold-gained">30</span></p>
+                    <p>🎁 获得物品: <span id="items-gained">无</span></p>
+                    <p id="level-up-msg" style="display: none;">🎊 恭喜升级！</p>
+                    <p id="pet-captured-msg" style="display: none;">🐾 成功捕获宠物！</p>
+                </div>
+                <button class="btn-primary" onclick="game.returnToTown()">返回长安城</button>
+            </div>
+        </div>
+
+        <!-- Defeat Screen -->
+        <div id="defeat-screen" class="screen">
+            <div class="result-container">
+                <h2 class="defeat-title">💀 战斗失败</h2>
+                <p>你的队伍被击败了...</p>
+                <p>损失金币: <span id="gold-lost">100</span></p>
+                <button class="btn-primary" onclick="game.returnToTown()">返回长安城</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="fantasy-game.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>按钮 hover 动画示例</title>
+<style>
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    text-align: center;
+    padding-top: 100px;
+    background: #f5f8fa;
+  }
+
+  /* 基础按钮样式 */
+  .btn {
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;  /* 平滑过渡动画 */
+  }
+
+  /* 鼠标悬停时 */
+  .btn:hover {
+    background: linear-gradient(45deg, #0078d4, #00b4d8);
+    transform: scale(1.1);      /* 稍微放大 */
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.4);  /* 阴影效果 */
+  }
+</style>
+</head>
+<body>
+
+<button class="btn">悬停看看我 👋</button>
+
+</body>
+</html>

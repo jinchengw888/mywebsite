@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>块级元素 vs 内联元素 对比</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.box {
+  border: 2px solid #333;
+  background-color: #cce5ff;
+  margin: 6px;
+  padding: 6px;
+}
+
+/* 块级元素 */
+.block {
+  display: block;
+  background-color: #ffd6a5;
+}
+
+/* 内联元素 */
+.inline {
+  display: inline;
+  background-color: #b9fbc0;
+}
+
+/* 改成块级的 a 元素 */
+.a-block {
+  display: block;
+  background-color: #fbb1bd;
+  width: 200px;
+  text-align: center;
+  margin: 6px 0;
+}
+</style>
+</head>
+<body>
+
+<h2>🧱 块级元素（block）</h2>
+<div class="box block">div 是块级元素（自动换行，占满整行）</div>
+<p class="box block">p 段落也是块级元素（自带上下间距）</p>
+<h3 class="box block">h3 也是块级元素</h3>
+
+<hr>
+
+<h2>🔠 内联元素（inline）</h2>
+<span class="box inline">span1（内联）</span>
+<span class="box inline">span2（内联）</span>
+<a href="#" class="box inline">a 链接（内联）</a>
+<p>👉 内联元素不会自动换行，宽高由内容决定。</p>
+
+<hr>
+
+<h2>🔲 将内联元素 a 转换为块级元素</h2>
+<a href="#" class="a-block">我是块级 a 标签 1</a>
+<a href="#" class="a-block">我是块级 a 标签 2</a>
+<p>👉 现在每个 a 标签都独占一行，可以设置宽高、内外边距。</p>
+
+</body>
+</html>

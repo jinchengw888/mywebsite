@@ -1,0 +1,338 @@
+{
+  "sects": [
+    {
+      "id": "tianxuan",
+      "name": "天玄宗",
+      "race": "celestial",
+      "type": "法术输出",
+      "icon": "⚡",
+      "description": "御雷控电，群攻专家",
+      "mapId": "tianxuan_map",
+      "ultimateSkill": {
+        "id": "thunder_god_wrath",
+        "name": "雷神之怒",
+        "description": "召唤天雷轰击全体敌人，造成250%法术伤害",
+        "rageCost": 100,
+        "damage": 2.5,
+        "damageType": "magic",
+        "targets": "all_enemies",
+        "effect": "thunder_strike"
+      },
+      "baseStats": {
+        "hp": 150,
+        "maxHp": 150,
+        "mp": 200,
+        "maxMp": 200,
+        "atk": 25,
+        "def": 20,
+        "matk": 35,
+        "mdef": 25,
+        "spd": 45,
+        "crit": 5
+      },
+      "startingSkills": ["basic_attack", "thunder_strike"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 5 },
+        { "itemId": "staff_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "jianxin",
+      "name": "剑心派",
+      "race": "mortal",
+      "type": "物理输出",
+      "icon": "⚔️",
+      "description": "剑气纵横，单体爆发",
+      "mapId": "jianxin_map",
+      "ultimateSkill": {
+        "id": "sword_storm",
+        "name": "剑气风暴",
+        "description": "释放剑气攻击单个敌人，造成300%物理伤害",
+        "rageCost": 100,
+        "damage": 3.0,
+        "damageType": "physical",
+        "targets": "single_enemy",
+        "effect": "sword_slash"
+      },
+      "baseStats": {
+        "hp": 200,
+        "maxHp": 200,
+        "mp": 100,
+        "maxMp": 100,
+        "atk": 50,
+        "def": 25,
+        "matk": 20,
+        "mdef": 20,
+        "spd": 40,
+        "crit": 8
+      },
+      "startingSkills": ["basic_attack", "sword_slash"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 3 },
+        { "itemId": "sword_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "lingyin",
+      "name": "灵音阁",
+      "race": "celestial",
+      "type": "辅助治疗",
+      "icon": "🌸",
+      "description": "音律治愈，救死扶伤",
+      "mapId": "lingyin_map",
+      "ultimateSkill": {
+        "id": "divine_symphony",
+        "name": "天籁之音",
+        "description": "治疗全体队友，恢复150%法术攻击的HP",
+        "rageCost": 100,
+        "healing": 1.5,
+        "targets": "all_allies",
+        "effect": "healing_wave"
+      },
+      "baseStats": {
+        "hp": 180,
+        "maxHp": 180,
+        "mp": 180,
+        "maxMp": 180,
+        "atk": 20,
+        "def": 28,
+        "matk": 25,
+        "mdef": 30,
+        "spd": 55,
+        "crit": 3
+      },
+      "startingSkills": ["basic_attack", "healing_melody"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 8 },
+        { "itemId": "staff_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "youming",
+      "name": "幽冥殿",
+      "race": "demon",
+      "type": "封印控制",
+      "icon": "🌙",
+      "description": "封印控场，诅咒之力",
+      "mapId": "youming_map",
+      "ultimateSkill": {
+        "id": "dark_seal",
+        "name": "幽冥封印",
+        "description": "封印全体敌人，降低30%攻击和防御，持续3回合",
+        "rageCost": 100,
+        "debuff": { "atk": -30, "def": -30 },
+        "duration": 3,
+        "targets": "all_enemies",
+        "effect": "dark_chains"
+      },
+      "baseStats": {
+        "hp": 170,
+        "maxHp": 170,
+        "mp": 160,
+        "maxMp": 160,
+        "atk": 25,
+        "def": 30,
+        "matk": 30,
+        "mdef": 28,
+        "spd": 50,
+        "crit": 4
+      },
+      "startingSkills": ["basic_attack", "shadow_bind"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 6 },
+        { "itemId": "staff_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "wudang",
+      "name": "武当派",
+      "race": "mortal",
+      "type": "均衡",
+      "icon": "☯️",
+      "description": "太极阴阳，刚柔并济",
+      "mapId": "wudang_map",
+      "ultimateSkill": {
+        "id": "taiji_harmony",
+        "name": "太极归元",
+        "description": "平衡阴阳，恢复全体队友30%HP和MP",
+        "rageCost": 100,
+        "healing": 0.3,
+        "manaRestore": 0.3,
+        "targets": "all_allies",
+        "effect": "taiji_circle"
+      },
+      "baseStats": {
+        "hp": 190,
+        "maxHp": 190,
+        "mp": 150,
+        "maxMp": 150,
+        "atk": 35,
+        "def": 30,
+        "matk": 30,
+        "mdef": 30,
+        "spd": 48,
+        "crit": 6
+      },
+      "startingSkills": ["basic_attack", "taiji_palm"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 5 },
+        { "itemId": "sword_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "shaolin",
+      "name": "少林寺",
+      "race": "mortal",
+      "type": "坦克",
+      "icon": "🛡️",
+      "description": "金刚不坏，佛法无边",
+      "mapId": "shaolin_map",
+      "ultimateSkill": {
+        "id": "vajra_body",
+        "name": "金刚不坏",
+        "description": "提升全体队友50%防御，持续3回合",
+        "rageCost": 100,
+        "buff": { "def": 50, "mdef": 50 },
+        "duration": 3,
+        "targets": "all_allies",
+        "effect": "golden_shield"
+      },
+      "baseStats": {
+        "hp": 250,
+        "maxHp": 250,
+        "mp": 120,
+        "maxMp": 120,
+        "atk": 40,
+        "def": 45,
+        "matk": 15,
+        "mdef": 40,
+        "spd": 35,
+        "crit": 5
+      },
+      "startingSkills": ["basic_attack", "iron_fist"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 8 },
+        { "itemId": "mana_potion_small", "quantity": 3 },
+        { "itemId": "spear_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "emei",
+      "name": "峨眉派",
+      "race": "mortal",
+      "type": "治疗",
+      "icon": "💚",
+      "description": "慈悲为怀，妙手回春",
+      "mapId": "emei_map",
+      "ultimateSkill": {
+        "id": "buddha_light",
+        "name": "佛光普照",
+        "description": "治疗全体队友200%法术攻击的HP，并驱散负面状态",
+        "rageCost": 100,
+        "healing": 2.0,
+        "cleanse": true,
+        "targets": "all_allies",
+        "effect": "holy_light"
+      },
+      "baseStats": {
+        "hp": 175,
+        "maxHp": 175,
+        "mp": 190,
+        "maxMp": 190,
+        "atk": 22,
+        "def": 26,
+        "matk": 32,
+        "mdef": 35,
+        "spd": 52,
+        "crit": 4
+      },
+      "startingSkills": ["basic_attack", "healing_touch"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 7 },
+        { "itemId": "staff_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "tangmen",
+      "name": "唐门",
+      "race": "mortal",
+      "type": "暗器",
+      "icon": "🎯",
+      "description": "暗器毒术，防不胜防",
+      "mapId": "tangmen_map",
+      "ultimateSkill": {
+        "id": "thousand_needles",
+        "name": "千机百炼",
+        "description": "向全体敌人发射暗器，造成180%物理伤害并附加中毒",
+        "rageCost": 100,
+        "damage": 1.8,
+        "damageType": "physical",
+        "poison": { "damage": 50, "duration": 3 },
+        "targets": "all_enemies",
+        "effect": "needle_rain"
+      },
+      "baseStats": {
+        "hp": 165,
+        "maxHp": 165,
+        "mp": 130,
+        "maxMp": 130,
+        "atk": 45,
+        "def": 22,
+        "matk": 25,
+        "mdef": 22,
+        "spd": 58,
+        "crit": 12
+      },
+      "startingSkills": ["basic_attack", "poison_dart"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 4 },
+        { "itemId": "blade_novice", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "beggars",
+      "name": "丐帮",
+      "race": "mortal",
+      "type": "群攻",
+      "icon": "🥢",
+      "description": "降龙十八掌，天下第一",
+      "mapId": "beggars_map",
+      "ultimateSkill": {
+        "id": "dragon_subduing",
+        "name": "降龙十八掌",
+        "description": "对全体敌人造成220%物理伤害，并击退",
+        "rageCost": 100,
+        "damage": 2.2,
+        "damageType": "physical",
+        "knockback": true,
+        "targets": "all_enemies",
+        "effect": "dragon_palm"
+      },
+      "baseStats": {
+        "hp": 210,
+        "maxHp": 210,
+        "mp": 110,
+        "maxMp": 110,
+        "atk": 48,
+        "def": 28,
+        "matk": 18,
+        "mdef": 24,
+        "spd": 42,
+        "crit": 10
+      },
+      "startingSkills": ["basic_attack", "palm_strike"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 6 },
+        { "itemId": "mana_potion_small", "quantity": 3 },
+        { "itemId": "spear_novice", "quantity": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "monsters": [
+    {
+      "monsterId": "mortal_bandit_1",
+      "name": "山贼",
+      "race": "mortal",
+      "level": 5,
+      "aiType": "melee",
+      "hp": 150,
+      "maxHp": 150,
+      "mp": 50,
+      "maxMp": 50,
+      "atk": 25,
+      "def": 15,
+      "matk": 10,
+      "mdef": 10,
+      "spd": 20,
+      "crit": 3,
+      "skills": ["basic_attack", "power_strike"],
+      "drops": {
+        "exp": 50,
+        "coins": 20,
+        "items": [
+          { "itemId": "health_potion_small", "chance": 0.3, "quantity": 1 }
+        ]
+      },
+      "sprite": "bandit_1"
+    },
+    {
+      "monsterId": "mortal_wolf_1",
+      "name": "野狼",
+      "race": "mortal",
+      "level": 8,
+      "aiType": "melee",
+      "hp": 200,
+      "maxHp": 200,
+      "mp": 30,
+      "maxMp": 30,
+      "atk": 35,
+      "def": 20,
+      "matk": 5,
+      "mdef": 15,
+      "spd": 35,
+      "crit": 8,
+      "skills": ["basic_attack", "bite"],
+      "drops": {
+        "exp": 80,
+        "coins": 30
+      },
+      "sprite": "wolf"
+    },
+    {
+      "monsterId": "celestial_fairy_1",
+      "name": "仙灵",
+      "race": "celestial",
+      "level": 15,
+      "aiType": "support",
+      "hp": 250,
+      "maxHp": 250,
+      "mp": 200,
+      "maxMp": 200,
+      "atk": 20,
+      "def": 25,
+      "matk": 45,
+      "mdef": 40,
+      "spd": 50,
+      "crit": 5,
+      "skills": ["basic_attack", "healing_light", "buff_defense"],
+      "drops": {
+        "exp": 150,
+        "coins": 50,
+        "items": [
+          { "itemId": "mana_potion_medium", "chance": 0.4, "quantity": 2 }
+        ]
+      },
+      "sprite": "fairy"
+    },
+    {
+      "monsterId": "celestial_guardian_1",
+      "name": "天界守卫",
+      "race": "celestial",
+      "level": 20,
+      "aiType": "melee",
+      "hp": 500,
+      "maxHp": 500,
+      "mp": 100,
+      "maxMp": 100,
+      "atk": 60,
+      "def": 50,
+      "matk": 30,
+      "mdef": 45,
+      "spd": 40,
+      "crit": 10,
+      "skills": ["basic_attack", "holy_strike", "shield_bash"],
+      "drops": {
+        "exp": 250,
+        "coins": 80
+      },
+      "sprite": "guardian"
+    },
+    {
+      "monsterId": "demon_imp_1",
+      "name": "小恶魔",
+      "race": "demon",
+      "level": 10,
+      "aiType": "ranged",
+      "hp": 180,
+      "maxHp": 180,
+      "mp": 150,
+      "maxMp": 150,
+      "atk": 15,
+      "def": 18,
+      "matk": 50,
+      "mdef": 25,
+      "spd": 45,
+      "crit": 6,
+      "skills": ["basic_attack", "fireball", "curse"],
+      "drops": {
+        "exp": 120,
+        "coins": 40,
+        "items": [
+          { "itemId": "refine_stone", "chance": 0.2, "quantity": 1 }
+        ]
+      },
+      "sprite": "imp"
+    },
+    {
+      "monsterId": "demon_warrior_1",
+      "name": "魔族战士",
+      "race": "demon",
+      "level": 25,
+      "aiType": "melee",
+      "hp": 600,
+      "maxHp": 600,
+      "mp": 80,
+      "maxMp": 80,
+      "atk": 80,
+      "def": 60,
+      "matk": 40,
+      "mdef": 50,
+      "spd": 35,
+      "crit": 12,
+      "skills": ["basic_attack", "demon_slash", "berserk"],
+      "drops": {
+        "exp": 300,
+        "coins": 100
+      },
+      "sprite": "demon_warrior"
+    },
+    {
+      "monsterId": "mortal_archer_1",
+      "name": "弓箭手",
+      "race": "mortal",
+      "level": 12,
+      "aiType": "ranged",
+      "hp": 220,
+      "maxHp": 220,
+      "mp": 80,
+      "maxMp": 80,
+      "atk": 45,
+      "def": 22,
+      "matk": 15,
+      "mdef": 20,
+      "spd": 55,
+      "crit": 15,
+      "skills": ["basic_attack", "arrow_shot", "multi_shot"],
+      "drops": {
+        "exp": 140,
+        "coins": 45
+      },
+      "sprite": "archer"
+    },
+    {
+      "monsterId": "celestial_dragon_1",
+      "name": "天龙",
+      "race": "celestial",
+      "level": 35,
+      "aiType": "melee",
+      "hp": 1000,
+      "maxHp": 1000,
+      "mp": 300,
+      "maxMp": 300,
+      "atk": 100,
+      "def": 80,
+      "matk": 90,
+      "mdef": 85,
+      "spd": 60,
+      "crit": 18,
+      "skills": ["basic_attack", "dragon_breath", "tail_sweep", "divine_roar"],
+      "drops": {
+        "exp": 500,
+        "coins": 200,
+        "items": [
+          { "itemId": "gem_ruby", "chance": 0.15, "quantity": 1 },
+          { "itemId": "exp_pill", "chance": 0.5, "quantity": 3 }
+        ]
+      },
+      "sprite": "dragon"
+    },
+    {
+      "monsterId": "demon_lord_1",
+      "name": "魔王",
+      "race": "demon",
+      "level": 40,
+      "aiType": "melee",
+      "hp": 1500,
+      "maxHp": 1500,
+      "mp": 400,
+      "maxMp": 400,
+      "atk": 120,
+      "def": 100,
+      "matk": 110,
+      "mdef": 95,
+      "spd": 50,
+      "crit": 20,
+      "skills": ["basic_attack", "dark_slash", "hell_fire", "demon_rage"],
+      "drops": {
+        "exp": 800,
+        "coins": 300,
+        "items": [
+          { "itemId": "sword_basic", "chance": 0.1, "quantity": 1 },
+          { "itemId": "armor_basic", "chance": 0.1, "quantity": 1 }
+        ]
+      },
+      "sprite": "demon_lord"
+    },
+    {
+      "monsterId": "mortal_mage_1",
+      "name": "法师",
+      "race": "mortal",
+      "level": 18,
+      "aiType": "ranged",
+      "hp": 280,
+      "maxHp": 280,
+      "mp": 250,
+      "maxMp": 250,
+      "atk": 20,
+      "def": 25,
+      "matk": 70,
+      "mdef": 50,
+      "spd": 42,
+      "crit": 8,
+      "skills": ["basic_attack", "ice_bolt", "fire_blast", "mana_shield"],
+      "drops": {
+        "exp": 200,
+        "coins": 60
+      },
+      "sprite": "mage"
+    }
+  ]
+}

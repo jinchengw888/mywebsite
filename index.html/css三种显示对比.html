@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>块级 vs 内联 vs 内联块级 对比</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
+  background: #f7f7f7;
+  padding: 20px;
+}
+
+h2 {
+  margin-top: 30px;
+  color: #333;
+}
+
+/* 通用样式 */
+.box {
+  border: 2px solid #333;
+  background-color: #dbeafe;
+  margin: 6px;
+  padding: 6px;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 块级元素 */
+.block {
+  display: block;
+  background-color: #ffd6a5;
+}
+
+/* 内联元素 */
+.inline {
+  display: inline;
+  background-color: #b9fbc0;
+}
+
+/* 内联块级元素 */
+.inlineblock {
+  display: inline-block;
+  background-color: #fbb1bd;
+  width: 120px;
+  height: 50px;
+  line-height: 50px;
+}
+</style>
+</head>
+<body>
+
+<h1>HTML 元素显示类型对比</h1>
+
+<h2>🧱 块级元素（block）</h2>
+<div class="box block">div（block）</div>
+<p class="box block">p 段落（block）</p>
+<h3 class="box block">h3 标题（block）</h3>
+<p>👉 块级元素会独占一行，宽度自动撑满父容器。</p>
+
+<hr>
+
+<h2>🔠 内联元素（inline）</h2>
+<span class="box inline">span1（inline）</span>
+<span class="box inline">span2（inline）</span>
+<a href="#" class="box inline">a 链接（inline）</a>
+<p>👉 内联元素不会换行，宽高由内容决定；上下 margin 无效。</p>
+
+<hr>
+
+<h2>🔲 内联块级元素（inline-block）</h2>
+<div class="box inlineblock">box1</div>
+<div class="box inlineblock">box2</div>
+<div class="box inlineblock">box3</div>
+<p>👉 内联块级元素可以同行排列，又能设置宽高，非常灵活（如按钮、导航栏）。</p>
+
+</body>
+</html>

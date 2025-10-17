@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>四则运算计算器 - 原生版</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f7f7fb;
+      margin: 0; padding: 40px;
+      display: grid; place-items: center;
+    }
+    .card {
+      width: min(600px, 90vw);
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+      padding: 24px;
+    }
+    h1 { margin: 0 0 16px; font-size: 20px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 160px 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    input, select, button {
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid #e6e6ef;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, select:focus { border-color: #7c5cff }
+    button {
+      cursor: pointer;
+      background: #7c5cff; color: #fff; border: none;
+      transition: transform .02s ease;
+    }
+    button:active { transform: scale(0.99); }
+    .actions {
+      display: flex; gap: 12px; margin: 12px 0;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f2f0ff;
+      border: 1px solid #e6e2ff;
+      border-radius: 10px;
+      min-height: 44px;
+      display: flex; align-items: center;
+    }
+    .muted { color: #666; }
+    .error { color: #b00020; font-weight: 600; }
+    .hint { font-size: 12px; color: #666; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>四则运算计算器（原生版）</h1>
+
+    <div class="row">
+      <input id="a" type="number" step="any" placeholder="输入数字 A" />
+      <select id="op" aria-label="operator">
+        <option value="+">＋ 加</option>
+        <option value="-">－ 减</option>
+        <option value="*">× 乘</option>
+        <option value="/">÷ 除</option>
+      </select>
+      <input id="b" type="number" step="any" placeholder="输入数字 B" />
+    </div>
+
+    <div class="actions">
+      <button id="calc">计算 =</button>
+      <button id="clear" type="button">清空</button>
+    </div>
+
+    <div id="out" class="result muted">结果会显示在这里</div>
+    <div class="hint">提示：支持小数。按 Enter 也会触发计算。</div>
+  </div>
+
+  <script>
+    // 统一的算法函数：与 React 版本一致
+    function compute(a, b, op) {
+      const x = Number(a);
+      const y = Number(b);
+      if (Number.isNaN(x) || Number.isNaN(y)) {
+        return { ok: false, message: "请输入有效数字。" };
+      }
+      switch (op) {
+        case "+": return { ok: true, value: x + y };
+        case "-": return { ok: true, value: x - y };
+        case "*": return { ok: true, value: x * y };
+        case "/":
+          if (y === 0) return { ok: false, message: "除数不能为 0。" };
+          return { ok: true, value: x / y };
+        default:
+          return { ok: false, message: "未知运算符。" };
+      }
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const a = $("a"), b = $("b"), op = $("op");
+    const out = $("out");
+    const calcBtn = $("calc"), clearBtn = $("clear");
+
+    function renderResult(res) {
+      if (res.ok) {
+        out.classList.remove("error", "muted");
+        out.textContent = `结果：${res.value}`;
+      } else {
+        out.classList.remove("muted");
+        out.classList.add("error");
+        out.textContent = `错误：${res.message}`;
+      }
+    }
+
+    function onCalc() {
+      const res = compute(a.value, b.value, op.value);
+      renderResult(res);
+    }
+
+    calcBtn.addEventListener("click", onCalc);
+    [a, b, op].forEach(el => el.addEventListener("keydown", e => {
+      if (e.key === "Enter") onCalc();
+    }));
+    clearBtn.addEventListener("click", () => {
+      a.value = ""; b.value = "";
+      out.classList.remove("error");
+      out.classList.add("muted");
+      out.textContent = "结果会显示在这里";
+      a.focus();
+    });
+  </script>
+</body>
+</html>

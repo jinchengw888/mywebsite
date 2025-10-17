@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>div 和 span 的区别演示</title>
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    line-height: 1.8;
+    padding: 30px;
+  }
+
+  h2 {
+    color: #0078d4;
+  }
+
+  /* 给 div 和 span 加明显的背景方便对比 */
+  div.demo {
+    background-color: lightblue;
+    border: 2px solid blue;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  span.demo {
+    background-color: lightgreen;
+    border: 2px solid green;
+    padding: 5px;
+  }
+
+  .container {
+    border: 2px dashed gray;
+    padding: 15px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>💡 div 和 span 的区别</h1>
+
+<p><strong>提示：</strong>蓝色区域是 <code>&lt;div&gt;</code>，绿色区域是 <code>&lt;span&gt;</code>。</p>
+
+<hr>
+
+<h2>1️⃣ div（块级元素）</h2>
+
+<div class="demo">这是第一个 div</div>
+<div class="demo">这是第二个 div</div>
+<div class="demo">这是第三个 div</div>
+
+<p>🧠 <strong>特点：</strong>每个 div 都会自动换行，占满一整行。</p>
+
+<hr>
+
+<h2>2️⃣ span（行内元素）</h2>
+
+<p>
+  <span class="demo">第一个 span</span>
+  <span class="demo">第二个 span</span>
+  <span class="demo">第三个 span</span>
+</p>
+
+<p>🧠 <strong>特点：</strong>span 不会自动换行，可以在同一行中连续显示。</p>
+
+<hr>
+
+<h2>3️⃣ 结合使用（div 里嵌套 span）</h2>
+
+<div class="container">
+  <p>我喜欢的颜色是：
+    <span class="demo">红色</span>
+    <span class="demo">蓝色</span>
+    <span class="demo">绿色</span>
+  </p>
+</div>
+
+<p>🧩 <strong>理解：</strong>div 负责整体布局，span 用于局部样式或小区域控制。</p>
+
+</body>
+</html>

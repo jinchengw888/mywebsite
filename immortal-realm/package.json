@@ -1,0 +1,29 @@
+{
+  "name": "immortal-realm-mmorpg",
+  "version": "1.0.0",
+  "description": "梦幻西游风格 MMORPG",
+  "scripts": {
+    "server:dev": "cd backend && npm run start:dev",
+    "client:dev": "cd client && npm run dev",
+    "dev:all": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "generate:assets": "node scripts/generate-placeholder-assets.js",
+    "seed:all": "cd backend && npm run seed",
+    "test:e2e": "cd client && npm run test:e2e",
+    "test:integration": "cd backend && npm run test",
+    "build:all": "npm run build:server && npm run build:client",
+    "build:server": "cd backend && npm run build",
+    "build:client": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "mmorpg",
+    "game",
+    "nestjs",
+    "react",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT"
+}

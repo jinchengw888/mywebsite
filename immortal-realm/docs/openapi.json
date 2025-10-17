@@ -1,0 +1,1728 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "summary": "用户注册",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "注册成功"
+          },
+          "400": {
+            "description": "邮箱已存在"
+          }
+        },
+        "tags": [
+          "认证"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "summary": "用户登录",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "登录成功"
+          },
+          "401": {
+            "description": "邮箱或密码错误"
+          }
+        },
+        "tags": [
+          "认证"
+        ]
+      }
+    },
+    "/api/auth/profile": {
+      "get": {
+        "operationId": "AuthController_getProfile",
+        "summary": "获取当前用户信息",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          },
+          "401": {
+            "description": "未授权"
+          }
+        },
+        "tags": [
+          "认证"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "summary": "刷新Token",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "刷新成功"
+          }
+        },
+        "tags": [
+          "认证"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "summary": "登出",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "登出成功"
+          }
+        },
+        "tags": [
+          "认证"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/character": {
+      "get": {
+        "operationId": "CharacterController_getCharacter",
+        "summary": "获取角色信息",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          }
+        },
+        "tags": [
+          "角色"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/character/create": {
+      "post": {
+        "operationId": "CharacterController_createCharacter",
+        "summary": "创建角色",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCharacterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "创建成功"
+          },
+          "400": {
+            "description": "角色名已存在或已有角色"
+          }
+        },
+        "tags": [
+          "角色"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/battle/simulate": {
+      "post": {
+        "operationId": "BattleController_simulate",
+        "summary": "模拟战斗（测试用）",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateBattleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "战斗模拟成功"
+          }
+        },
+        "tags": [
+          "战斗"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/battle/instance/{instanceId}/start": {
+      "post": {
+        "operationId": "BattleController_startInstance",
+        "summary": "开始副本战斗",
+        "parameters": [
+          {
+            "name": "instanceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "战斗开始"
+          },
+          "400": {
+            "description": "体力不足或次数已用完"
+          }
+        },
+        "tags": [
+          "战斗"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/battle/instance/{battleId}/action": {
+      "post": {
+        "operationId": "BattleController_submitAction",
+        "summary": "提交战斗指令",
+        "parameters": [
+          {
+            "name": "battleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BattleActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "指令执行成功"
+          }
+        },
+        "tags": [
+          "战斗"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/battle/instance/{battleId}/state": {
+      "get": {
+        "operationId": "BattleController_getBattleState",
+        "summary": "获取战斗状态",
+        "parameters": [
+          {
+            "name": "battleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          }
+        },
+        "tags": [
+          "战斗"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/battle/instance/{battleId}/finish": {
+      "post": {
+        "operationId": "BattleController_finishBattle",
+        "summary": "结束战斗并结算",
+        "parameters": [
+          {
+            "name": "battleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "结算成功"
+          }
+        },
+        "tags": [
+          "战斗"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/stamina": {
+      "get": {
+        "operationId": "StaminaController_getStamina",
+        "summary": "获取体力信息",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          }
+        },
+        "tags": [
+          "体力"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/data/sects": {
+      "get": {
+        "operationId": "DataController_getSects",
+        "summary": "获取门派数据",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          }
+        },
+        "tags": [
+          "静态数据"
+        ]
+      }
+    },
+    "/api/data/pets": {
+      "get": {
+        "operationId": "DataController_getPets",
+        "summary": "获取宠物模板数据",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          }
+        },
+        "tags": [
+          "静态数据"
+        ]
+      }
+    },
+    "/api/data/items": {
+      "get": {
+        "operationId": "DataController_getItems",
+        "summary": "获取物品数据",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "获取成功"
+          }
+        },
+        "tags": [
+          "静态数据"
+        ]
+      }
+    },
+    "/api/level/{characterId}": {
+      "get": {
+        "operationId": "LevelController_getLevelInfo",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/level/{characterId}/add-exp": {
+      "post": {
+        "operationId": "LevelController_addExp",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/level/calculate-exp": {
+      "post": {
+        "operationId": "LevelController_calculateExpReward",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/level/leaderboard/{limit}": {
+      "get": {
+        "operationId": "LevelController_getLeaderboard",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/level/batch-add-exp": {
+      "post": {
+        "operationId": "LevelController_batchAddExp",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/skill/all": {
+      "get": {
+        "operationId": "SkillController_getAllSkills",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/skill/{characterId}/available": {
+      "get": {
+        "operationId": "SkillController_getAvailableSkills",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/skill/{characterId}/learned": {
+      "get": {
+        "operationId": "SkillController_getLearnedSkills",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/skill/{characterId}/learn": {
+      "post": {
+        "operationId": "SkillController_learnSkill",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/skill/{characterId}/reset": {
+      "post": {
+        "operationId": "SkillController_resetSkills",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/shop/all": {
+      "get": {
+        "operationId": "ShopController_getAllShops",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/shop/{characterId}/{shopType}": {
+      "get": {
+        "operationId": "ShopController_getAvailableItems",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shopType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/shop/{characterId}/buy": {
+      "post": {
+        "operationId": "ShopController_buyItem",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/shop/{characterId}/sell": {
+      "post": {
+        "operationId": "ShopController_sellItem",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/shop/{characterId}/sell-multiple": {
+      "post": {
+        "operationId": "ShopController_sellMultipleItems",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/friend/request": {
+      "post": {
+        "operationId": "SocialController_sendFriendRequest",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/friend/accept/{requestId}": {
+      "post": {
+        "operationId": "SocialController_acceptFriendRequest",
+        "parameters": [
+          {
+            "name": "requestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/friend/reject/{requestId}": {
+      "post": {
+        "operationId": "SocialController_rejectFriendRequest",
+        "parameters": [
+          {
+            "name": "requestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/friend/{characterId}/{friendId}": {
+      "delete": {
+        "operationId": "SocialController_removeFriend",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "friendId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/friend/{characterId}": {
+      "get": {
+        "operationId": "SocialController_getFriendList",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/friend/requests/{characterId}": {
+      "get": {
+        "operationId": "SocialController_getPendingRequests",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/team/create": {
+      "post": {
+        "operationId": "SocialController_createTeam",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/team/{teamId}/invite": {
+      "post": {
+        "operationId": "SocialController_inviteToTeam",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/team/{teamId}/leave": {
+      "post": {
+        "operationId": "SocialController_leaveTeam",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/team/{teamId}": {
+      "get": {
+        "operationId": "SocialController_getTeamInfo",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/guild/create": {
+      "post": {
+        "operationId": "SocialController_createGuild",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/guild/{guildId}/join": {
+      "post": {
+        "operationId": "SocialController_joinGuild",
+        "parameters": [
+          {
+            "name": "guildId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/guild/leave": {
+      "post": {
+        "operationId": "SocialController_leaveGuild",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/guild/{guildId}": {
+      "get": {
+        "operationId": "SocialController_getGuildInfo",
+        "parameters": [
+          {
+            "name": "guildId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/social/guild/list/all": {
+      "get": {
+        "operationId": "SocialController_getGuildList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/pets": {
+      "get": {
+        "operationId": "PetController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/pets/{id}": {
+      "get": {
+        "operationId": "PetController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/pets/catch": {
+      "post": {
+        "operationId": "PetController_catchPet",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatchPetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/pets/activate": {
+      "post": {
+        "operationId": "PetController_activatePet",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivatePetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/pets/learn": {
+      "post": {
+        "operationId": "PetController_learnSkill",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearnSkillDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/quests/daily": {
+      "get": {
+        "operationId": "QuestController_getDailyQuests",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/quests/accept": {
+      "post": {
+        "operationId": "QuestController_acceptQuest",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptQuestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/quests/complete": {
+      "post": {
+        "operationId": "QuestController_completeQuest",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteQuestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/inventory": {
+      "get": {
+        "operationId": "InventoryController_getInventory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/inventory/use": {
+      "post": {
+        "operationId": "InventoryController_useItem",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UseItemDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/inventory/enhance": {
+      "post": {
+        "operationId": "InventoryController_enhanceEquipment",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnhanceEquipmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/exorcism/progress": {
+      "get": {
+        "operationId": "ExorcismController_getProgress",
+        "summary": "获取今日降魔进度",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "降魔任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/exorcism/start": {
+      "post": {
+        "operationId": "ExorcismController_startBattle",
+        "summary": "开始降魔战斗",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "降魔任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/exorcism/complete": {
+      "post": {
+        "operationId": "ExorcismController_completeBattle",
+        "summary": "完成降魔战斗",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "降魔任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/exorcism/claim-reward": {
+      "post": {
+        "operationId": "ExorcismController_claimReward",
+        "summary": "领取轮次奖励",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "降魔任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/encounter/start": {
+      "post": {
+        "operationId": "EncounterController_startEncounter",
+        "summary": "生成野外遭遇",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "遭遇系统"
+        ]
+      }
+    },
+    "/api/encounter/monsters": {
+      "get": {
+        "operationId": "EncounterController_getMonsters",
+        "summary": "获取怪物池",
+        "parameters": [
+          {
+            "name": "tier",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "race",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "遭遇系统"
+        ]
+      }
+    },
+    "/api/equipment/equip": {
+      "post": {
+        "operationId": "EquipmentController_equipItem",
+        "summary": "穿戴装备",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "装备系统"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/equipment/unequip/{slot}": {
+      "delete": {
+        "operationId": "EquipmentController_unequipItem",
+        "summary": "卸下装备",
+        "parameters": [
+          {
+            "name": "slot",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "装备系统"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/daily/progress": {
+      "get": {
+        "operationId": "DailyController_getProgress",
+        "summary": "获取今日任务进度",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "每日任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/daily/add-kill": {
+      "post": {
+        "operationId": "DailyController_addKill",
+        "summary": "添加野外击杀",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "每日任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/daily/claim-reward": {
+      "post": {
+        "operationId": "DailyController_claimReward",
+        "summary": "领取每日奖励",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "每日任务"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "仙灵纪元 API",
+    "description": "Immortal Realm Game API Documentation",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "认证",
+      "description": "用户认证相关接口"
+    },
+    {
+      "name": "角色",
+      "description": "角色管理相关接口"
+    },
+    {
+      "name": "战斗",
+      "description": "战斗系统相关接口"
+    },
+    {
+      "name": "宠物",
+      "description": "宠物系统相关接口"
+    },
+    {
+      "name": "任务",
+      "description": "任务系统相关接口"
+    },
+    {
+      "name": "背包",
+      "description": "背包和物品相关接口"
+    },
+    {
+      "name": "体力",
+      "description": "体力系统相关接口"
+    },
+    {
+      "name": "静态数据",
+      "description": "游戏静态数据接口"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "邮箱地址",
+            "example": "player@immortal-realm.com"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码（至少8位，包含大小写字母和数字）",
+            "example": "Password123!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "邮箱地址",
+            "example": "test@immortal-realm.com"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码",
+            "example": "Test123456!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "CreateCharacterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "角色名称",
+            "example": "我的仙灵",
+            "minLength": 2,
+            "maxLength": 12
+          },
+          "sect": {
+            "type": "string",
+            "description": "门派ID",
+            "enum": [
+              "tianxuan",
+              "jianxin",
+              "lingyin",
+              "youming"
+            ],
+            "example": "tianxuan"
+          }
+        },
+        "required": [
+          "name",
+          "sect"
+        ]
+      },
+      "BattleUnitDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "单位ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "单位名称"
+          },
+          "type": {
+            "type": "string",
+            "description": "单位类型",
+            "enum": [
+              "player",
+              "pet",
+              "enemy"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "description": "阵营",
+            "enum": [
+              "ally",
+              "enemy"
+            ]
+          },
+          "hp": {
+            "type": "number",
+            "description": "气血"
+          },
+          "maxHp": {
+            "type": "number",
+            "description": "最大气血"
+          },
+          "mp": {
+            "type": "number",
+            "description": "法力"
+          },
+          "maxMp": {
+            "type": "number",
+            "description": "最大法力"
+          },
+          "atk": {
+            "type": "number",
+            "description": "物理攻击"
+          },
+          "def": {
+            "type": "number",
+            "description": "物理防御"
+          },
+          "matk": {
+            "type": "number",
+            "description": "法术攻击"
+          },
+          "mdef": {
+            "type": "number",
+            "description": "法术防御"
+          },
+          "spd": {
+            "type": "number",
+            "description": "速度"
+          },
+          "crit": {
+            "type": "number",
+            "description": "暴击率"
+          },
+          "skills": {
+            "description": "技能列表",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "side",
+          "hp",
+          "maxHp",
+          "mp",
+          "maxMp",
+          "atk",
+          "def",
+          "matk",
+          "mdef",
+          "spd",
+          "crit",
+          "skills"
+        ]
+      },
+      "SimulateBattleDto": {
+        "type": "object",
+        "properties": {
+          "allyTeam": {
+            "description": "我方队伍",
+            "example": [
+              {
+                "id": "player1",
+                "name": "测试玩家",
+                "type": "player",
+                "side": "ally",
+                "hp": 200,
+                "maxHp": 200,
+                "mp": 100,
+                "maxMp": 100,
+                "atk": 50,
+                "def": 25,
+                "matk": 35,
+                "mdef": 20,
+                "spd": 45,
+                "crit": 10,
+                "skills": [
+                  {
+                    "id": "thunder_strike",
+                    "name": "雷霆一击",
+                    "mpCost": 20,
+                    "type": "magic_damage",
+                    "target": "single",
+                    "power": 120
+                  }
+                ]
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattleUnitDto"
+            }
+          },
+          "enemyTeam": {
+            "description": "敌方队伍",
+            "example": [
+              {
+                "id": "enemy1",
+                "name": "史莱姆",
+                "type": "enemy",
+                "side": "enemy",
+                "hp": 50,
+                "maxHp": 50,
+                "mp": 0,
+                "maxMp": 0,
+                "atk": 15,
+                "def": 10,
+                "matk": 10,
+                "mdef": 8,
+                "spd": 30,
+                "crit": 2,
+                "skills": []
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattleUnitDto"
+            }
+          },
+          "actions": {
+            "description": "玩家指令（可选，用于自动战斗测试）",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "allyTeam",
+          "enemyTeam"
+        ]
+      },
+      "BattleActionDto": {
+        "type": "object",
+        "properties": {
+          "actorId": {
+            "type": "string",
+            "description": "行动者ID",
+            "example": "player"
+          },
+          "type": {
+            "type": "string",
+            "description": "行动类型",
+            "enum": [
+              "attack",
+              "skill",
+              "item",
+              "defend",
+              "escape"
+            ],
+            "example": "skill"
+          },
+          "skillId": {
+            "type": "string",
+            "description": "技能ID（type=skill时必填）",
+            "example": "thunder_strike"
+          },
+          "targetId": {
+            "type": "string",
+            "description": "目标ID",
+            "example": "enemy1"
+          },
+          "itemId": {
+            "type": "string",
+            "description": "物品ID（type=item时必填）"
+          }
+        },
+        "required": [
+          "actorId",
+          "type"
+        ]
+      },
+      "CatchPetDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "ActivatePetDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "LearnSkillDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AcceptQuestDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CompleteQuestDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UseItemDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "EnhanceEquipmentDto": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+}

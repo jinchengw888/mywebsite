@@ -1,0 +1,18 @@
+<script>
+    let input = prompt("请输入一个数字");
+    input = input.trim(); // 去掉前后空格
+    let num = Number(input);  // 转成数字
+    
+    if(isNaN(num)){
+    console.log("这不是一个有效数字");
+    }
+    else if (num <5) {
+    console.log("太小了!");
+    }
+    else if (num === 5) {
+    console.log("恭喜你，猜对了!");
+    }
+    else if (num > 5) {
+    console.log("太大了！");
+    }
+    </script>

@@ -1,0 +1,120 @@
+{
+  "sects": [
+    {
+      "id": "tianxuan",
+      "name": "天玄宗",
+      "race": "celestial",
+      "type": "法术输出",
+      "icon": "⚡",
+      "description": "御雷控电，群攻专家",
+      "ultimateSkill": {
+        "id": "thunder_god_wrath",
+        "name": "雷神之怒",
+        "description": "召唤天雷轰击全体敌人",
+        "damage": 2.5,
+        "targets": "all_enemies"
+      },
+      "baseStats": {
+        "hp": 150,
+        "maxHp": 150,
+        "mp": 200,
+        "maxMp": 200,
+        "atk": 25,
+        "def": 20,
+        "matk": 35,
+        "mdef": 25,
+        "spd": 45,
+        "crit": 5,
+        "hitRate": 0,
+        "resistCtrl": 0,
+        "luck": 0
+      },
+      "startingSkills": ["basic_attack", "thunder_strike"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 5 }
+      ]
+    },
+    {
+      "id": "jianxin",
+      "name": "剑心派",
+      "type": "物理输出",
+      "icon": "⚔️",
+      "description": "剑气纵横，单体爆发",
+      "baseStats": {
+        "hp": 200,
+        "maxHp": 200,
+        "mp": 100,
+        "maxMp": 100,
+        "atk": 50,
+        "def": 25,
+        "matk": 20,
+        "mdef": 20,
+        "spd": 40,
+        "crit": 8,
+        "hitRate": 5,
+        "resistCtrl": 0,
+        "luck": 0
+      },
+      "startingSkills": ["basic_attack", "sword_slash"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 3 }
+      ]
+    },
+    {
+      "id": "lingyin",
+      "name": "灵音阁",
+      "type": "辅助治疗",
+      "icon": "🌸",
+      "description": "音律治愈，救死扶伤",
+      "baseStats": {
+        "hp": 180,
+        "maxHp": 180,
+        "mp": 180,
+        "maxMp": 180,
+        "atk": 20,
+        "def": 28,
+        "matk": 25,
+        "mdef": 30,
+        "spd": 55,
+        "crit": 3,
+        "hitRate": 0,
+        "resistCtrl": 10,
+        "luck": 5
+      },
+      "startingSkills": ["basic_attack", "healing_melody"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 8 }
+      ]
+    },
+    {
+      "id": "youming",
+      "name": "幽冥殿",
+      "type": "封印控制",
+      "icon": "🌙",
+      "description": "封印控场，诅咒之力",
+      "baseStats": {
+        "hp": 170,
+        "maxHp": 170,
+        "mp": 160,
+        "maxMp": 160,
+        "atk": 25,
+        "def": 30,
+        "matk": 30,
+        "mdef": 28,
+        "spd": 50,
+        "crit": 4,
+        "hitRate": 0,
+        "resistCtrl": 5,
+        "luck": 0
+      },
+      "startingSkills": ["basic_attack", "shadow_bind"],
+      "startingItems": [
+        { "itemId": "health_potion_small", "quantity": 5 },
+        { "itemId": "mana_potion_small", "quantity": 6 }
+      ]
+    }
+  ]
+}

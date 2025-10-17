@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>点击显示/隐藏</title>
+<style>
+#box {
+  background: lightgreen;
+  padding: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<button onclick="toggle()">显示 / 隐藏</button>
+<div id="box">这是一个可切换显示的块</div>
+
+<script>
+function toggle() {
+  const box = document.getElementById("box");
+  if (box.style.display === "none") {
+    box.style.display = "block"; // 显示
+  } else {
+    box.style.display = "none"; // 隐藏
+  }
+}
+</script>
+
+</body>
+</html>

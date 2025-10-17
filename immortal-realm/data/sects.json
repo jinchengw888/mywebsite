@@ -1,0 +1,313 @@
+{
+  "sects": [
+    {
+      "id": "tianxuan",
+      "name": "天玄宗",
+      "icon": "⚡",
+      "type": "magic_dps",
+      "description": "御雷控电，群攻专家",
+      "baseStats": {
+        "hp": 150,
+        "mp": 200,
+        "atk": 25,
+        "def": 20,
+        "matk": 35,
+        "mdef": 25,
+        "spd": 45,
+        "crit": 5
+      },
+      "growthStats": {
+        "hp": 8,
+        "mp": 12,
+        "atk": 2,
+        "def": 2,
+        "matk": 3,
+        "mdef": 2.5,
+        "spd": 2.5,
+        "crit": 0.3
+      },
+      "skills": [
+        {
+          "id": "thunder_strike",
+          "name": "雷霆一击",
+          "level": 1,
+          "mpCost": 20,
+          "type": "magic_damage",
+          "target": "single",
+          "power": 120,
+          "description": "单体法术伤害 120%"
+        },
+        {
+          "id": "chain_lightning",
+          "name": "连环雷",
+          "level": 10,
+          "mpCost": 40,
+          "type": "magic_damage",
+          "target": "random",
+          "power": 80,
+          "hits": "2-3",
+          "description": "随机2-3次单体伤害 80%"
+        },
+        {
+          "id": "thunder_storm",
+          "name": "雷暴术",
+          "level": 20,
+          "mpCost": 60,
+          "type": "magic_damage",
+          "target": "all",
+          "power": 100,
+          "description": "全体法术伤害 100%"
+        },
+        {
+          "id": "heaven_thunder",
+          "name": "天雷降世",
+          "level": 40,
+          "mpCost": 100,
+          "type": "magic_damage",
+          "target": "all",
+          "power": 150,
+          "debuff": {
+            "type": "stun",
+            "chance": 20,
+            "duration": 1
+          },
+          "description": "全体法术伤害 150% + 20%眩晕1回合"
+        }
+      ]
+    },
+    {
+      "id": "jianxin",
+      "name": "剑心派",
+      "icon": "⚔️",
+      "type": "physical_dps",
+      "description": "剑气纵横，单体爆发",
+      "baseStats": {
+        "hp": 200,
+        "mp": 100,
+        "atk": 50,
+        "def": 25,
+        "matk": 20,
+        "mdef": 20,
+        "spd": 40,
+        "crit": 10
+      },
+      "growthStats": {
+        "hp": 12,
+        "mp": 5,
+        "atk": 4,
+        "def": 2.5,
+        "matk": 1.5,
+        "mdef": 2,
+        "spd": 2,
+        "crit": 0.5
+      },
+      "skills": [
+        {
+          "id": "armor_break",
+          "name": "破甲斩",
+          "level": 1,
+          "mpCost": 15,
+          "type": "physical_damage",
+          "target": "single",
+          "power": 130,
+          "debuff": {
+            "type": "def_down",
+            "value": 10,
+            "duration": 3
+          },
+          "description": "单体物理伤害 130% + 降低防御10% 3回合"
+        },
+        {
+          "id": "triple_slash",
+          "name": "三连斩",
+          "level": 10,
+          "mpCost": 35,
+          "type": "physical_damage",
+          "target": "single",
+          "power": 60,
+          "hits": 3,
+          "description": "单体连击3次 60%"
+        },
+        {
+          "id": "sword_wave",
+          "name": "剑气纵横",
+          "level": 20,
+          "mpCost": 50,
+          "type": "physical_damage",
+          "target": "single",
+          "power": 200,
+          "description": "单体物理伤害 200%"
+        },
+        {
+          "id": "ten_thousand_swords",
+          "name": "万剑归宗",
+          "level": 40,
+          "mpCost": 90,
+          "type": "physical_damage",
+          "target": "all",
+          "power": 120,
+          "description": "全体物理伤害 120%"
+        }
+      ]
+    },
+    {
+      "id": "lingyin",
+      "name": "灵音阁",
+      "icon": "🌸",
+      "type": "support",
+      "description": "音律治愈，救死扶伤",
+      "baseStats": {
+        "hp": 180,
+        "mp": 180,
+        "atk": 20,
+        "def": 28,
+        "matk": 25,
+        "mdef": 30,
+        "spd": 55,
+        "crit": 3
+      },
+      "growthStats": {
+        "hp": 10,
+        "mp": 10,
+        "atk": 1.5,
+        "def": 2,
+        "matk": 2,
+        "mdef": 3,
+        "spd": 3,
+        "crit": 0.2
+      },
+      "skills": [
+        {
+          "id": "healing_sound",
+          "name": "治愈之音",
+          "level": 1,
+          "mpCost": 25,
+          "type": "heal",
+          "target": "single",
+          "power": 150,
+          "description": "单体恢复气血 150%"
+        },
+        {
+          "id": "group_heal",
+          "name": "群体治疗",
+          "level": 10,
+          "mpCost": 50,
+          "type": "heal",
+          "target": "all_ally",
+          "power": 100,
+          "description": "全体恢复气血 100%"
+        },
+        {
+          "id": "spirit_shield",
+          "name": "灵音护盾",
+          "level": 20,
+          "mpCost": 40,
+          "type": "buff",
+          "target": "single",
+          "buff": {
+            "type": "def_up",
+            "value": 30,
+            "duration": 3
+          },
+          "description": "单体增加防御 30% 持续3回合"
+        },
+        {
+          "id": "revival_song",
+          "name": "复苏之歌",
+          "level": 40,
+          "mpCost": 80,
+          "type": "revive",
+          "target": "single_dead",
+          "power": 50,
+          "description": "复活倒下的队友 50%气血"
+        }
+      ]
+    },
+    {
+      "id": "youming",
+      "name": "幽冥殿",
+      "icon": "🌙",
+      "type": "control",
+      "description": "封印控场，诅咒之力",
+      "baseStats": {
+        "hp": 170,
+        "mp": 160,
+        "atk": 25,
+        "def": 30,
+        "matk": 30,
+        "mdef": 28,
+        "spd": 50,
+        "crit": 5
+      },
+      "growthStats": {
+        "hp": 9,
+        "mp": 9,
+        "atk": 2,
+        "def": 3,
+        "matk": 2.5,
+        "mdef": 2.5,
+        "spd": 2.5,
+        "crit": 0.3
+      },
+      "skills": [
+        {
+          "id": "shadow_curse",
+          "name": "暗影诅咒",
+          "level": 1,
+          "mpCost": 20,
+          "type": "debuff",
+          "target": "single",
+          "debuff": {
+            "type": "atk_down",
+            "value": 20,
+            "duration": 3
+          },
+          "description": "单体降低攻击 20% 持续3回合"
+        },
+        {
+          "id": "seal",
+          "name": "封印术",
+          "level": 10,
+          "mpCost": 35,
+          "type": "debuff",
+          "target": "single",
+          "debuff": {
+            "type": "seal",
+            "chance": 70,
+            "duration": 2
+          },
+          "description": "单体封印 70%成功率 持续2回合"
+        },
+        {
+          "id": "poison_mist",
+          "name": "毒雾",
+          "level": 20,
+          "mpCost": 45,
+          "type": "debuff",
+          "target": "all",
+          "debuff": {
+            "type": "poison",
+            "value": 5,
+            "duration": 3
+          },
+          "description": "全体中毒 每回合损失5%气血 持续3回合"
+        },
+        {
+          "id": "death_gaze",
+          "name": "死亡凝视",
+          "level": 40,
+          "mpCost": 90,
+          "type": "magic_damage",
+          "target": "single",
+          "power": 300,
+          "debuff": {
+            "type": "heal_reduce",
+            "value": 50,
+            "duration": 3
+          },
+          "description": "单体法术伤害 300% + 治疗效果降低50% 3回合"
+        }
+      ]
+    }
+  ]
+}

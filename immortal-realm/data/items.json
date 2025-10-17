@@ -1,0 +1,323 @@
+{
+  "items": [
+    {
+      "id": "hp_potion_small",
+      "name": "小气血丹",
+      "icon": "🔴",
+      "type": "consumable",
+      "rarity": "common",
+      "effect": {
+        "type": "heal_hp",
+        "value": 100
+      },
+      "price": 50,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "恢复100点气血"
+    },
+    {
+      "id": "hp_potion_medium",
+      "name": "中气血丹",
+      "icon": "🔴",
+      "type": "consumable",
+      "rarity": "excellent",
+      "effect": {
+        "type": "heal_hp",
+        "value": 300
+      },
+      "price": 150,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "恢复300点气血"
+    },
+    {
+      "id": "mp_potion_small",
+      "name": "小法力丹",
+      "icon": "🔵",
+      "type": "consumable",
+      "rarity": "common",
+      "effect": {
+        "type": "heal_mp",
+        "value": 50
+      },
+      "price": 40,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "恢复50点法力"
+    },
+    {
+      "id": "mp_potion_medium",
+      "name": "中法力丹",
+      "icon": "🔵",
+      "type": "consumable",
+      "rarity": "excellent",
+      "effect": {
+        "type": "heal_mp",
+        "value": 150
+      },
+      "price": 120,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "恢复150点法力"
+    },
+    {
+      "id": "revive_pill",
+      "name": "复活丹",
+      "icon": "💊",
+      "type": "consumable",
+      "rarity": "rare",
+      "effect": {
+        "type": "revive",
+        "value": 30
+      },
+      "price": 500,
+      "stackable": true,
+      "maxStack": 20,
+      "description": "复活倒下的队友，恢复30%气血"
+    },
+    {
+      "id": "capture_net_basic",
+      "name": "捕兽网",
+      "icon": "🕸️",
+      "type": "tool",
+      "rarity": "common",
+      "effect": {
+        "type": "capture",
+        "bonus": 1.0
+      },
+      "price": 100,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "用于捕捉宠物"
+    },
+    {
+      "id": "capture_net_advanced",
+      "name": "高级捕兽网",
+      "icon": "🕸️",
+      "type": "tool",
+      "rarity": "excellent",
+      "effect": {
+        "type": "capture",
+        "bonus": 1.5
+      },
+      "price": 300,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "提高50%捕捉成功率"
+    },
+    {
+      "id": "enhance_stone",
+      "name": "强化石",
+      "icon": "💎",
+      "type": "material",
+      "rarity": "common",
+      "price": 200,
+      "stackable": true,
+      "maxStack": 999,
+      "description": "用于装备强化"
+    },
+    {
+      "id": "gem_red_1",
+      "name": "1级红宝石",
+      "icon": "🔴",
+      "type": "gem",
+      "rarity": "common",
+      "effect": {
+        "type": "atk",
+        "value": 5
+      },
+      "price": 500,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "增加5点攻击力"
+    },
+    {
+      "id": "gem_blue_1",
+      "name": "1级蓝宝石",
+      "icon": "🔵",
+      "type": "gem",
+      "rarity": "common",
+      "effect": {
+        "type": "def",
+        "value": 5
+      },
+      "price": 500,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "增加5点防御力"
+    },
+    {
+      "id": "gem_green_1",
+      "name": "1级绿宝石",
+      "icon": "🟢",
+      "type": "gem",
+      "rarity": "common",
+      "effect": {
+        "type": "hp",
+        "value": 50
+      },
+      "price": 500,
+      "stackable": true,
+      "maxStack": 99,
+      "description": "增加50点气血"
+    },
+    {
+      "id": "stamina_potion",
+      "name": "体力药水",
+      "icon": "⚡",
+      "type": "consumable",
+      "rarity": "excellent",
+      "effect": {
+        "type": "stamina",
+        "value": 20
+      },
+      "price": 0,
+      "gemPrice": 50,
+      "stackable": true,
+      "maxStack": 20,
+      "description": "恢复20点体力（仙玉购买）"
+    },
+    {
+      "id": "exp_scroll",
+      "name": "经验卷轴",
+      "icon": "📜",
+      "type": "consumable",
+      "rarity": "rare",
+      "effect": {
+        "type": "exp_boost",
+        "value": 50,
+        "duration": 3600
+      },
+      "price": 0,
+      "gemPrice": 100,
+      "stackable": true,
+      "maxStack": 10,
+      "description": "1小时内经验+50%（仙玉购买）"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "sword_basic",
+      "name": "新手剑",
+      "icon": "⚔️",
+      "type": "weapon",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "atk": 10,
+        "matk": 5
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手武器"
+    },
+    {
+      "id": "sword_iron",
+      "name": "铁剑",
+      "icon": "⚔️",
+      "type": "weapon",
+      "rarity": "excellent",
+      "level": 10,
+      "stats": {
+        "atk": 25,
+        "matk": 12
+      },
+      "gemSlots": 1,
+      "bound": true,
+      "description": "10级武器"
+    },
+    {
+      "id": "staff_basic",
+      "name": "新手法杖",
+      "icon": "🪄",
+      "type": "weapon",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "atk": 5,
+        "matk": 15
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手法杖"
+    },
+    {
+      "id": "armor_cloth",
+      "name": "布甲",
+      "icon": "👕",
+      "type": "armor",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "hp": 50,
+        "def": 8,
+        "mdef": 10
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手护甲"
+    },
+    {
+      "id": "helmet_basic",
+      "name": "布帽",
+      "icon": "🎩",
+      "type": "helmet",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "hp": 30,
+        "def": 5,
+        "mdef": 6
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手头盔"
+    },
+    {
+      "id": "boots_basic",
+      "name": "布鞋",
+      "icon": "👟",
+      "type": "boots",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "spd": 5,
+        "def": 3
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手鞋子"
+    },
+    {
+      "id": "necklace_basic",
+      "name": "普通项链",
+      "icon": "📿",
+      "type": "necklace",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "crit": 2,
+        "atk": 5
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手项链"
+    },
+    {
+      "id": "ring_basic",
+      "name": "普通戒指",
+      "icon": "💍",
+      "type": "ring",
+      "rarity": "common",
+      "level": 1,
+      "stats": {
+        "atk": 3,
+        "matk": 3,
+        "def": 2
+      },
+      "gemSlots": 0,
+      "bound": true,
+      "description": "新手戒指"
+    }
+  ]
+}
